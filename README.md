@@ -24,6 +24,10 @@ Status: Day 5 of 13. The full pipeline (classify, mask, read, reconcile, decide)
 
 **Real notices so far.** The reader was built against **one real CPC intimation page** (AY 2023-24, refund, Rs 2 rounding difference in tax), transcribed by hand and kept out of this repo. On it the agent gives "no action needed, refund confirmed", which is correct. Two other real notices (a section 131 summons and a 143(2) scrutiny notice) are correctly routed to a CA. A real PDF's extracted text may differ from the hand transcription; that has not been tested.
 
+Also seen and handled safely, without reading the figures: a Hindi CPC intimation (recognised as 143(1); the plain-code reader declines, Claude is instructed to map rows to fixed English names but this is untested live) and an older AY 2019-20 intimation in the detailed "income tax computation" layout (recognised and declined by name).
+
+**Not supported (by design, for now):** the pre-2020 detailed layout, Hindi notices without Claude, demands above Rs 1 lakh, interest and fee changes (234A/B/C/F), and any notice other than 143(1).
+
 **Read these numbers with care.** The same person wrote the generator and the rules, and the synthetic notices copy the layout of that single real page. So these results show the rules are internally consistent and robust to the stress cases, not that the agent is accurate on real notices. The next steps that would make them meaningful: test the parser on real notice text, and run the Claude reader live on the layout-noise cases.
 
 Reproduce: `python scripts/generate_cases.py && python scripts/eval_pipeline.py && python scripts/eval_pipeline.py --data data/stress`

@@ -73,3 +73,17 @@ def test_hindi_notice_fails_safe_without_claude():
     assert result.decision.action == "ask_ca"
     assert result.read is None
     assert "could not read" in result.decision.reasons[0].lower()
+
+
+OLD_LAYOUT = """CENTRALIZED PROCESSING CENTER
+INTIMATION U/S 143(1) OF THE INCOME TAX ACT, 1961
+A.Y. 2019-20  ITR Type ITR-1 ORIGINAL  Date of Order 21-09-2019
+INCOME TAX COMPUTATION (IN RUPEES)
+1 HEADS OF INCOME (i) GROSS SALARY 5,00,000 5,00,000"""
+
+
+def test_old_detailed_layout_is_recognised_and_declined_by_name():
+    result = analyse(OLD_LAYOUT)
+    assert result.notice_type.section == "143(1)"
+    assert result.decision.action == "ask_ca"
+    assert "older, detailed layout" in result.decision.reasons[0]
