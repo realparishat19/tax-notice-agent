@@ -3,7 +3,7 @@ name = "notice-agent"
 version = "0.1.0"
 description = "Explains Indian income-tax 143(1) intimations, checks the numbers in code, and drafts a response for human approval."
 requires-python = ">=3.12"
-dependencies = ["pydantic>=2.7"]
+dependencies = ["pydantic>=2.7", "anthropic>=2.23", "python-dotenv>=1.0"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]

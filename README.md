@@ -5,7 +5,7 @@ language, checks every number in code against the taxpayer's own records, and
 drafts a response that a human approves. Not tax advice: it says "ask a CA" when
 it should not decide.
 
-Status: Day 2 of 13. Data models, PII masker, tax calculator and a 50-case synthetic eval set are done and tested.
+Status: Day 3 of 13. Masking, tax calculator, 50-case synthetic eval set, and Claude-based notice extraction with consistency checks are built and unit-tested. The first live extraction eval has not been run yet.
 
 ## Run the tests
 
@@ -33,6 +33,16 @@ Writes `data/synthetic/case_NNN/` with `notice.txt`, `itr.json`, `ais.json`,
 | Arithmetic error in the return | 5 | agree and pay |
 | Unexplained income, salary conflict, or demand over Rs 1 lakh | 10 | ask a CA |
 
+## Run the extraction eval (costs real API credit)
+
+```bash
+cp .env.example .env        # then put your ANTHROPIC_API_KEY in .env
+.venv/bin/python scripts/eval_extraction.py --model claude-opus-5-5 --limit 5   # small first
+.venv/bin/python scripts/eval_extraction.py --model claude-opus-5-5             # all 50
+```
+
+Results land in `results/`. Every number reported below comes from these files.
+
 ## Design so far
 
 - `models.py`: `NoticeFacts` and `NoticeLine`. Money is whole rupees as `int`.
@@ -45,6 +55,11 @@ Writes `data/synthetic/case_NNN/` with `notice.txt`, `itr.json`, `ais.json`,
   checked independently).
 - `synthetic.py`: builds each case by creating a specific mismatch, so the right
   answer is exact.
+
+- `extract.py`: Claude reads the masked notice into a typed schema (structured
+  outputs). Code then checks the notice's own arithmetic in both columns, so a
+  misread digit is rejected instead of trusted. A refusal or truncated answer is
+  an error, never a guess.
 
 Simplifications: interest under sections 234A/B/C is zero; resident individuals
 under 60; income below Rs 50 lakh; cases avoid the new-regime marginal-relief band.
