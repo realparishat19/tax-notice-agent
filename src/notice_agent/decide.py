@@ -1,4 +1,4 @@
-"""Step 5: turn findings into one recommended action. A fixed rule table, in code.
+"""Step 4: turn findings into one recommended action. A fixed rule table, in code.
 
 The model never chooses the action. That keeps the decision auditable, testable,
 and immune to instructions hidden inside a document.

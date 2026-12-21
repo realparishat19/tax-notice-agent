@@ -1,4 +1,4 @@
-"""Step 7: the web page. Upload a notice, read the explanation, edit and approve the draft.
+"""Step 6: the web page. Upload a notice, read the explanation, edit and approve the draft.
 
 Run:  uvicorn notice_agent.web.app:app --reload
 Then open http://127.0.0.1:8000

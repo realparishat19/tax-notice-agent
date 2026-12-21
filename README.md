@@ -9,6 +9,32 @@ Status: Day 6 of 13. The full pipeline (classify, mask, read, reconcile, decide)
 
 ## How it works
 
+**Live demo (replays saved results, no AI calls):** https://realparishat19.github.io/tax-notice-agent/
+
+```mermaid
+flowchart TD
+    N["Notice: text or PDF"] --> C{"0. Classify<br/>which section?"}
+    C -- "131, 148, 143(2), others" --> CA["Ask a CA<br/>(named, no numbers read)"]
+    C -- "143(1)" --> M["1. Mask personal details<br/>PAN, Aadhaar, phone, names"]
+    M --> R{"2. Read the summary table"}
+    R -- "known layout" --> P["Plain-code parser<br/>free, deterministic"]
+    R -- "unfamiliar layout" --> L["Claude, structured output<br/>only if switched on"]
+    L --> K["Check the notice's own arithmetic"]
+    P --> K
+    K -- "fails" --> CA
+    K --> REC["3. Reconcile in code<br/>against the return and AIS"]
+    REC --> D["4. Decide with a fixed rule table"]
+    D -- "unexplained, mixed, or demand over Rs 1 lakh" --> CA
+    D --> DR["5. Explain and draft the reply"]
+    CA --> DR
+    DR --> H{"6. Person edits and approves"}
+    H -- "approve" --> O["Download text and calendar reminder<br/>(nothing is filed or sent)"]
+    H --> A[("Audit log<br/>fingerprints only")]
+```
+
+Claude is used for one narrow job (reading an unfamiliar layout) and its output is checked by code. It never picks
+the action, never sees unmasked personal details, and never acts without a person's approval.
+
 0. **Classify** the notice by the section in its subject line. Only 143(1) intimations go further; a summons (131), reassessment (148/148A), scrutiny (143(2)) and others are named and sent to a CA, with no numbers interpreted.
 1. **Mask** personal details (PAN, Aadhaar, accounts, phone, email, names) with rules, before anything else.
 2. **Read** the notice's summary table (total income, tax, interest and fee, taxes paid, refund or demand) with a plain-code parser. Only if the layout is unfamiliar does it fall back to Claude (structured outputs), and only if Claude is switched on. Either way, the notice's own arithmetic is checked before the numbers are trusted.
@@ -102,6 +128,8 @@ amount written without commas would be masked as a mobile number.
 
 
 ## Try it in your browser (free)
+
+The quickest look is the [live demo](https://realparishat19.github.io/tax-notice-agent/). To run the real code:
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/realparishat19/tax-notice-agent/blob/main/notebooks/colab_demo.ipynb)
 

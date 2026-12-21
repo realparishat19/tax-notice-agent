@@ -1,7 +1,7 @@
 """Build a self-contained demo page that replays the agent on synthetic examples.
 
 No server and no API calls: the agent runs here, once, and the page shows the
-saved results. Writes demo/index.html.
+saved results. Writes docs/index.html, which GitHub Pages serves as the public demo.
 
     python scripts/build_demo_page.py
 """
@@ -81,7 +81,7 @@ def main() -> None:
     data = [run(*c) for c in cases()]
     template = (ROOT / "demo" / "template.html").read_text()
     payload = json.dumps(data).replace("</", "<\\/")
-    out = ROOT / "demo" / "index.html"
+    out = ROOT / "docs" / "index.html"  # served by GitHub Pages
     out.write_text(template.replace("/*DATA*/[]", payload))
     agree = sum(c["action"] == c["expected"] for c in data)
     print(f"wrote {out} with {len(data)} examples; agent matched the expected action on {agree}/{len(data)}")

@@ -1,4 +1,4 @@
-"""Step 6: turn a decision into words a person can act on. All templates, no model.
+"""Step 5: turn a decision into words a person can act on. All templates, no model.
 
 Three outputs, all shown to the person before anything happens:
   * explain()      - what the notice says and why, in plain language
