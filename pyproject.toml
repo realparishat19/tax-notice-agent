@@ -1,0 +1,20 @@
+[project]
+name = "notice-agent"
+version = "0.1.0"
+description = "Explains Indian income-tax 143(1) intimations, checks the numbers in code, and drafts a response for human approval."
+requires-python = ">=3.12"
+dependencies = ["pydantic>=2.7"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
