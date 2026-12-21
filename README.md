@@ -101,6 +101,12 @@ Known gaps: addresses are masked only when passed in as known values; a 10-digit
 amount written without commas would be masked as a mobile number.
 
 
+## Try it in your browser (free)
+
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/realparishat19/tax-notice-agent/blob/main/notebooks/colab_demo.ipynb)
+
+Open the notebook, then **Runtime > Run all**. It installs the project, runs the tests and evals, and opens the web page inside Colab. No API key needed.
+
 ## Try the web page (free, runs on your laptop)
 
 ```bash
