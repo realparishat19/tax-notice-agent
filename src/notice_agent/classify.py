@@ -59,10 +59,17 @@ _TYPES: list[tuple[re.Pattern[str], NoticeType]] = [
 _UNKNOWN = NoticeType("unknown", "Unrecognised notice", False, "This doesn't look like a 143(1) intimation. See a CA.")
 
 
+_TITLE = re.compile(r"^\s*(sub(ject)?\s*[:.]|(notice|intimation|summons)\b.*\b(section|u/s)\b)", re.I)
+
+
 def classify(text: str) -> NoticeType:
-    """Look at the subject line first, then the whole text."""
-    subject = next((line for line in text.splitlines() if re.match(r"\s*sub(ject)?\s*[:.]", line, re.I)), "")
-    for haystack in (subject, text):
+    """Look at the title or subject line first, then the whole text.
+
+    The title matters: a scrutiny notice under 143(2) often *mentions* an earlier
+    section 148 notice in its body, so scanning the body first would misfile it.
+    """
+    title = next((line for line in text.splitlines() if _TITLE.match(line)), "")
+    for haystack in (title, text):
         if not haystack:
             continue
         for pattern, kind in _TYPES:

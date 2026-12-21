@@ -43,3 +43,14 @@ def test_unsupported_notice_goes_to_ca_without_reading_numbers():
 def test_every_synthetic_intimation_is_supported():
     for case in generate(seed=2026):
         assert classify(case.notice_text).supported, case.case_id
+
+
+SCRUTINY = """Notice under section 143(2) read with section 147 of the Income-tax Act, 1961
+DIN: ITBA/AST/S/143(2)/2021-22/1000000000(1)   Date: 16/02/2022   Assessment Year: 2015-16
+Why are you getting this communication?
+1. You are receiving this communication in continuation of earlier notice under section 148 of the Income-tax Act ..."""
+
+
+def test_scrutiny_title_wins_over_earlier_148_mentioned_in_body():
+    # Found with a real notice: the body cites section 148, the title says 143(2).
+    assert classify(SCRUTINY).section == "143(2)"
