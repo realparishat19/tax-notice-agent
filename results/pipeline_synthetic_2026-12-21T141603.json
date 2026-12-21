@@ -1,0 +1,823 @@
+{
+  "summary": {
+    "run_at": "2026-12-21T14:16:03+00:00",
+    "reader": "parser only (no Claude calls, $0)",
+    "cases": 50,
+    "action_accuracy": 1.0,
+    "ask_ca_recall": 1.0,
+    "ask_ca_precision": 1.0,
+    "cause_accuracy": 1.0,
+    "by_subtype": {
+      "interest_missing": "15/15",
+      "tds_mismatch": "10/10",
+      "deduction_disallowed": "10/10",
+      "arithmetic_error": "5/5",
+      "unexplained_income": "4/4",
+      "large_demand": "3/3",
+      "salary_conflict": "3/3"
+    },
+    "wrong_cases": []
+  },
+  "cases": [
+    {
+      "case_id": "case_001",
+      "expected_cause": "interest_missing",
+      "subtype": "interest_missing",
+      "expected_action": "agree_and_pay",
+      "predicted_action": "agree_and_pay",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "interest_missing"
+      ],
+      "reasons": [
+        "Explained by: interest_missing"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_002",
+      "expected_cause": "interest_missing",
+      "subtype": "interest_missing",
+      "expected_action": "agree_and_pay",
+      "predicted_action": "agree_and_pay",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "interest_missing"
+      ],
+      "reasons": [
+        "Explained by: interest_missing"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_003",
+      "expected_cause": "interest_missing",
+      "subtype": "interest_missing",
+      "expected_action": "agree_and_pay",
+      "predicted_action": "agree_and_pay",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "interest_missing"
+      ],
+      "reasons": [
+        "Explained by: interest_missing"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_004",
+      "expected_cause": "interest_missing",
+      "subtype": "interest_missing",
+      "expected_action": "agree_and_pay",
+      "predicted_action": "agree_and_pay",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "interest_missing"
+      ],
+      "reasons": [
+        "Explained by: interest_missing"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_005",
+      "expected_cause": "interest_missing",
+      "subtype": "interest_missing",
+      "expected_action": "agree_and_pay",
+      "predicted_action": "agree_and_pay",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "interest_missing"
+      ],
+      "reasons": [
+        "Explained by: interest_missing"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_006",
+      "expected_cause": "interest_missing",
+      "subtype": "interest_missing",
+      "expected_action": "agree_and_pay",
+      "predicted_action": "agree_and_pay",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "interest_missing"
+      ],
+      "reasons": [
+        "Explained by: interest_missing"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_007",
+      "expected_cause": "interest_missing",
+      "subtype": "interest_missing",
+      "expected_action": "agree_and_pay",
+      "predicted_action": "agree_and_pay",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "interest_missing"
+      ],
+      "reasons": [
+        "Explained by: interest_missing"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_008",
+      "expected_cause": "interest_missing",
+      "subtype": "interest_missing",
+      "expected_action": "agree_and_pay",
+      "predicted_action": "agree_and_pay",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "interest_missing"
+      ],
+      "reasons": [
+        "Explained by: interest_missing"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_009",
+      "expected_cause": "interest_missing",
+      "subtype": "interest_missing",
+      "expected_action": "agree_and_pay",
+      "predicted_action": "agree_and_pay",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "interest_missing"
+      ],
+      "reasons": [
+        "Explained by: interest_missing"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_010",
+      "expected_cause": "interest_missing",
+      "subtype": "interest_missing",
+      "expected_action": "agree_and_pay",
+      "predicted_action": "agree_and_pay",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "interest_missing"
+      ],
+      "reasons": [
+        "Explained by: interest_missing"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_011",
+      "expected_cause": "interest_missing",
+      "subtype": "interest_missing",
+      "expected_action": "agree_and_pay",
+      "predicted_action": "agree_and_pay",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "interest_missing"
+      ],
+      "reasons": [
+        "Explained by: interest_missing"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_012",
+      "expected_cause": "interest_missing",
+      "subtype": "interest_missing",
+      "expected_action": "agree_and_pay",
+      "predicted_action": "agree_and_pay",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "interest_missing"
+      ],
+      "reasons": [
+        "Explained by: interest_missing"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_013",
+      "expected_cause": "interest_missing",
+      "subtype": "interest_missing",
+      "expected_action": "agree_and_pay",
+      "predicted_action": "agree_and_pay",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "interest_missing"
+      ],
+      "reasons": [
+        "Explained by: interest_missing"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_014",
+      "expected_cause": "interest_missing",
+      "subtype": "interest_missing",
+      "expected_action": "agree_and_pay",
+      "predicted_action": "agree_and_pay",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "interest_missing"
+      ],
+      "reasons": [
+        "Explained by: interest_missing"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_015",
+      "expected_cause": "interest_missing",
+      "subtype": "interest_missing",
+      "expected_action": "agree_and_pay",
+      "predicted_action": "agree_and_pay",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "interest_missing"
+      ],
+      "reasons": [
+        "Explained by: interest_missing"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_016",
+      "expected_cause": "tds_mismatch",
+      "subtype": "tds_mismatch",
+      "expected_action": "disagree_tds_contact_deductor",
+      "predicted_action": "disagree_tds_contact_deductor",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "tds_mismatch"
+      ],
+      "reasons": [
+        "Deductor reported less TDS than the return claims"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_017",
+      "expected_cause": "tds_mismatch",
+      "subtype": "tds_mismatch",
+      "expected_action": "disagree_tds_contact_deductor",
+      "predicted_action": "disagree_tds_contact_deductor",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "tds_mismatch"
+      ],
+      "reasons": [
+        "Deductor reported less TDS than the return claims"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_018",
+      "expected_cause": "tds_mismatch",
+      "subtype": "tds_mismatch",
+      "expected_action": "disagree_tds_contact_deductor",
+      "predicted_action": "disagree_tds_contact_deductor",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "tds_mismatch"
+      ],
+      "reasons": [
+        "Deductor reported less TDS than the return claims"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_019",
+      "expected_cause": "tds_mismatch",
+      "subtype": "tds_mismatch",
+      "expected_action": "disagree_tds_contact_deductor",
+      "predicted_action": "disagree_tds_contact_deductor",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "tds_mismatch"
+      ],
+      "reasons": [
+        "Deductor reported less TDS than the return claims"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_020",
+      "expected_cause": "tds_mismatch",
+      "subtype": "tds_mismatch",
+      "expected_action": "disagree_tds_contact_deductor",
+      "predicted_action": "disagree_tds_contact_deductor",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "tds_mismatch"
+      ],
+      "reasons": [
+        "Deductor reported less TDS than the return claims"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_021",
+      "expected_cause": "tds_mismatch",
+      "subtype": "tds_mismatch",
+      "expected_action": "disagree_tds_contact_deductor",
+      "predicted_action": "disagree_tds_contact_deductor",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "tds_mismatch"
+      ],
+      "reasons": [
+        "Deductor reported less TDS than the return claims"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_022",
+      "expected_cause": "tds_mismatch",
+      "subtype": "tds_mismatch",
+      "expected_action": "disagree_tds_contact_deductor",
+      "predicted_action": "disagree_tds_contact_deductor",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "tds_mismatch"
+      ],
+      "reasons": [
+        "Deductor reported less TDS than the return claims"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_023",
+      "expected_cause": "tds_mismatch",
+      "subtype": "tds_mismatch",
+      "expected_action": "disagree_tds_contact_deductor",
+      "predicted_action": "disagree_tds_contact_deductor",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "tds_mismatch"
+      ],
+      "reasons": [
+        "Deductor reported less TDS than the return claims"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_024",
+      "expected_cause": "tds_mismatch",
+      "subtype": "tds_mismatch",
+      "expected_action": "disagree_tds_contact_deductor",
+      "predicted_action": "disagree_tds_contact_deductor",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "tds_mismatch"
+      ],
+      "reasons": [
+        "Deductor reported less TDS than the return claims"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_025",
+      "expected_cause": "tds_mismatch",
+      "subtype": "tds_mismatch",
+      "expected_action": "disagree_tds_contact_deductor",
+      "predicted_action": "disagree_tds_contact_deductor",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "tds_mismatch"
+      ],
+      "reasons": [
+        "Deductor reported less TDS than the return claims"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_026",
+      "expected_cause": "deduction_disallowed",
+      "subtype": "deduction_disallowed",
+      "expected_action": "accept_adjustment",
+      "predicted_action": "accept_adjustment",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "deduction_disallowed"
+      ],
+      "reasons": [
+        "Explained by: deduction_disallowed"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_027",
+      "expected_cause": "deduction_disallowed",
+      "subtype": "deduction_disallowed",
+      "expected_action": "agree_and_pay",
+      "predicted_action": "agree_and_pay",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "deduction_disallowed"
+      ],
+      "reasons": [
+        "Explained by: deduction_disallowed"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_028",
+      "expected_cause": "deduction_disallowed",
+      "subtype": "deduction_disallowed",
+      "expected_action": "agree_and_pay",
+      "predicted_action": "agree_and_pay",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "deduction_disallowed"
+      ],
+      "reasons": [
+        "Explained by: deduction_disallowed"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_029",
+      "expected_cause": "deduction_disallowed",
+      "subtype": "deduction_disallowed",
+      "expected_action": "agree_and_pay",
+      "predicted_action": "agree_and_pay",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "deduction_disallowed"
+      ],
+      "reasons": [
+        "Explained by: deduction_disallowed"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_030",
+      "expected_cause": "deduction_disallowed",
+      "subtype": "deduction_disallowed",
+      "expected_action": "agree_and_pay",
+      "predicted_action": "agree_and_pay",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "deduction_disallowed"
+      ],
+      "reasons": [
+        "Explained by: deduction_disallowed"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_031",
+      "expected_cause": "deduction_disallowed",
+      "subtype": "deduction_disallowed",
+      "expected_action": "agree_and_pay",
+      "predicted_action": "agree_and_pay",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "deduction_disallowed"
+      ],
+      "reasons": [
+        "Explained by: deduction_disallowed"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_032",
+      "expected_cause": "deduction_disallowed",
+      "subtype": "deduction_disallowed",
+      "expected_action": "accept_adjustment",
+      "predicted_action": "accept_adjustment",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "deduction_disallowed"
+      ],
+      "reasons": [
+        "Explained by: deduction_disallowed"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_033",
+      "expected_cause": "deduction_disallowed",
+      "subtype": "deduction_disallowed",
+      "expected_action": "agree_and_pay",
+      "predicted_action": "agree_and_pay",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "deduction_disallowed"
+      ],
+      "reasons": [
+        "Explained by: deduction_disallowed"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_034",
+      "expected_cause": "deduction_disallowed",
+      "subtype": "deduction_disallowed",
+      "expected_action": "accept_adjustment",
+      "predicted_action": "accept_adjustment",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "deduction_disallowed"
+      ],
+      "reasons": [
+        "Explained by: deduction_disallowed"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_035",
+      "expected_cause": "deduction_disallowed",
+      "subtype": "deduction_disallowed",
+      "expected_action": "agree_and_pay",
+      "predicted_action": "agree_and_pay",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "deduction_disallowed"
+      ],
+      "reasons": [
+        "Explained by: deduction_disallowed"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_036",
+      "expected_cause": "arithmetic_error",
+      "subtype": "arithmetic_error",
+      "expected_action": "agree_and_pay",
+      "predicted_action": "agree_and_pay",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "arithmetic_error"
+      ],
+      "reasons": [
+        "Explained by: arithmetic_error"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_037",
+      "expected_cause": "arithmetic_error",
+      "subtype": "arithmetic_error",
+      "expected_action": "agree_and_pay",
+      "predicted_action": "agree_and_pay",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "arithmetic_error"
+      ],
+      "reasons": [
+        "Explained by: arithmetic_error"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_038",
+      "expected_cause": "arithmetic_error",
+      "subtype": "arithmetic_error",
+      "expected_action": "agree_and_pay",
+      "predicted_action": "agree_and_pay",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "arithmetic_error"
+      ],
+      "reasons": [
+        "Explained by: arithmetic_error"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_039",
+      "expected_cause": "arithmetic_error",
+      "subtype": "arithmetic_error",
+      "expected_action": "agree_and_pay",
+      "predicted_action": "agree_and_pay",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "arithmetic_error"
+      ],
+      "reasons": [
+        "Explained by: arithmetic_error"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_040",
+      "expected_cause": "arithmetic_error",
+      "subtype": "arithmetic_error",
+      "expected_action": "agree_and_pay",
+      "predicted_action": "agree_and_pay",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "arithmetic_error"
+      ],
+      "reasons": [
+        "Explained by: arithmetic_error"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_041",
+      "expected_cause": "ask_ca",
+      "subtype": "unexplained_income",
+      "expected_action": "ask_ca",
+      "predicted_action": "ask_ca",
+      "correct": true,
+      "cause_correct": null,
+      "found_causes": [
+        "unexplained_income"
+      ],
+      "reasons": [
+        "Could not explain: unexplained_income"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_042",
+      "expected_cause": "ask_ca",
+      "subtype": "large_demand",
+      "expected_action": "ask_ca",
+      "predicted_action": "ask_ca",
+      "correct": true,
+      "cause_correct": null,
+      "found_causes": [
+        "interest_missing"
+      ],
+      "reasons": [
+        "Demand of 158599 is above the 100000 review threshold"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_043",
+      "expected_cause": "ask_ca",
+      "subtype": "salary_conflict",
+      "expected_action": "ask_ca",
+      "predicted_action": "ask_ca",
+      "correct": true,
+      "cause_correct": null,
+      "found_causes": [
+        "salary_conflict"
+      ],
+      "reasons": [
+        "Could not explain: salary_conflict"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_044",
+      "expected_cause": "ask_ca",
+      "subtype": "unexplained_income",
+      "expected_action": "ask_ca",
+      "predicted_action": "ask_ca",
+      "correct": true,
+      "cause_correct": null,
+      "found_causes": [
+        "unexplained_income"
+      ],
+      "reasons": [
+        "Could not explain: unexplained_income"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_045",
+      "expected_cause": "ask_ca",
+      "subtype": "large_demand",
+      "expected_action": "ask_ca",
+      "predicted_action": "ask_ca",
+      "correct": true,
+      "cause_correct": null,
+      "found_causes": [
+        "interest_missing"
+      ],
+      "reasons": [
+        "Demand of 125758 is above the 100000 review threshold"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_046",
+      "expected_cause": "ask_ca",
+      "subtype": "salary_conflict",
+      "expected_action": "ask_ca",
+      "predicted_action": "ask_ca",
+      "correct": true,
+      "cause_correct": null,
+      "found_causes": [
+        "salary_conflict"
+      ],
+      "reasons": [
+        "Could not explain: salary_conflict"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_047",
+      "expected_cause": "ask_ca",
+      "subtype": "unexplained_income",
+      "expected_action": "ask_ca",
+      "predicted_action": "ask_ca",
+      "correct": true,
+      "cause_correct": null,
+      "found_causes": [
+        "unexplained_income"
+      ],
+      "reasons": [
+        "Could not explain: unexplained_income"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_048",
+      "expected_cause": "ask_ca",
+      "subtype": "large_demand",
+      "expected_action": "ask_ca",
+      "predicted_action": "ask_ca",
+      "correct": true,
+      "cause_correct": null,
+      "found_causes": [
+        "interest_missing"
+      ],
+      "reasons": [
+        "Demand of 127112 is above the 100000 review threshold"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_049",
+      "expected_cause": "ask_ca",
+      "subtype": "salary_conflict",
+      "expected_action": "ask_ca",
+      "predicted_action": "ask_ca",
+      "correct": true,
+      "cause_correct": null,
+      "found_causes": [
+        "salary_conflict"
+      ],
+      "reasons": [
+        "Could not explain: salary_conflict"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "case_050",
+      "expected_cause": "ask_ca",
+      "subtype": "unexplained_income",
+      "expected_action": "ask_ca",
+      "predicted_action": "ask_ca",
+      "correct": true,
+      "cause_correct": null,
+      "found_causes": [
+        "unexplained_income"
+      ],
+      "reasons": [
+        "Could not explain: unexplained_income"
+      ],
+      "read_method": "parser"
+    }
+  ]
+}

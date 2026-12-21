@@ -1,0 +1,23 @@
+{
+  "assessment_year": "2025-26",
+  "entries": [
+    {
+      "category": "salary",
+      "reported_by": "Delta Pharma Ltd",
+      "amount": 1385000,
+      "tds": 106080
+    },
+    {
+      "category": "savings_interest",
+      "reported_by": "Demo Small Finance Bank",
+      "amount": 8970,
+      "tds": 0
+    },
+    {
+      "category": "deposit_interest",
+      "reported_by": "Demo Small Finance Bank",
+      "amount": 65050,
+      "tds": 6505
+    }
+  ]
+}

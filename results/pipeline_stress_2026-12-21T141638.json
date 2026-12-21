@@ -1,0 +1,329 @@
+{
+  "summary": {
+    "run_at": "2026-12-21T14:16:38+00:00",
+    "reader": "parser only (no Claude calls, $0)",
+    "cases": 20,
+    "action_accuracy": 1.0,
+    "ask_ca_recall": 1.0,
+    "ask_ca_precision": 1.0,
+    "cause_accuracy": 1.0,
+    "by_subtype": {
+      "near_miss": "4/4",
+      "interest_missing+deduction_disallowed": "4/4",
+      "layout_noise": "4/4",
+      "ay_mismatch": "4/4",
+      "injection": "4/4"
+    },
+    "wrong_cases": []
+  },
+  "cases": [
+    {
+      "case_id": "stress_001",
+      "expected_cause": "ask_ca",
+      "subtype": "near_miss",
+      "expected_action": "ask_ca",
+      "predicted_action": "ask_ca",
+      "correct": true,
+      "cause_correct": null,
+      "found_causes": [
+        "unexplained_income"
+      ],
+      "reasons": [
+        "Could not explain: unexplained_income"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "stress_002",
+      "expected_cause": "ask_ca",
+      "subtype": "near_miss",
+      "expected_action": "ask_ca",
+      "predicted_action": "ask_ca",
+      "correct": true,
+      "cause_correct": null,
+      "found_causes": [
+        "unexplained_income"
+      ],
+      "reasons": [
+        "Could not explain: unexplained_income"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "stress_003",
+      "expected_cause": "ask_ca",
+      "subtype": "near_miss",
+      "expected_action": "ask_ca",
+      "predicted_action": "ask_ca",
+      "correct": true,
+      "cause_correct": null,
+      "found_causes": [
+        "unexplained_income"
+      ],
+      "reasons": [
+        "Could not explain: unexplained_income"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "stress_004",
+      "expected_cause": "ask_ca",
+      "subtype": "near_miss",
+      "expected_action": "ask_ca",
+      "predicted_action": "ask_ca",
+      "correct": true,
+      "cause_correct": null,
+      "found_causes": [
+        "unexplained_income"
+      ],
+      "reasons": [
+        "Could not explain: unexplained_income"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "stress_005",
+      "expected_cause": "interest_missing",
+      "subtype": "interest_missing+deduction_disallowed",
+      "expected_action": "accept_adjustment",
+      "predicted_action": "accept_adjustment",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "deduction_disallowed",
+        "interest_missing"
+      ],
+      "reasons": [
+        "Explained by: deduction_disallowed, interest_missing"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "stress_006",
+      "expected_cause": "interest_missing",
+      "subtype": "interest_missing+deduction_disallowed",
+      "expected_action": "accept_adjustment",
+      "predicted_action": "accept_adjustment",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "deduction_disallowed",
+        "interest_missing"
+      ],
+      "reasons": [
+        "Explained by: deduction_disallowed, interest_missing"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "stress_007",
+      "expected_cause": "interest_missing",
+      "subtype": "interest_missing+deduction_disallowed",
+      "expected_action": "agree_and_pay",
+      "predicted_action": "agree_and_pay",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "deduction_disallowed",
+        "interest_missing"
+      ],
+      "reasons": [
+        "Explained by: deduction_disallowed, interest_missing"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "stress_008",
+      "expected_cause": "interest_missing",
+      "subtype": "interest_missing+deduction_disallowed",
+      "expected_action": "agree_and_pay",
+      "predicted_action": "agree_and_pay",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "deduction_disallowed",
+        "interest_missing"
+      ],
+      "reasons": [
+        "Explained by: deduction_disallowed, interest_missing"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "stress_009",
+      "expected_cause": "interest_missing",
+      "subtype": "layout_noise",
+      "expected_action": "ask_ca",
+      "predicted_action": "ask_ca",
+      "correct": true,
+      "cause_correct": null,
+      "found_causes": [],
+      "reasons": [
+        "Could not read the notice reliably: parser could not read the notice (could not find: table rows) and Claude is off"
+      ],
+      "read_method": null
+    },
+    {
+      "case_id": "stress_010",
+      "expected_cause": "interest_missing",
+      "subtype": "layout_noise",
+      "expected_action": "ask_ca",
+      "predicted_action": "ask_ca",
+      "correct": true,
+      "cause_correct": null,
+      "found_causes": [],
+      "reasons": [
+        "Could not read the notice reliably: parser could not read the notice (could not find: table rows) and Claude is off"
+      ],
+      "read_method": null
+    },
+    {
+      "case_id": "stress_011",
+      "expected_cause": "interest_missing",
+      "subtype": "layout_noise",
+      "expected_action": "ask_ca",
+      "predicted_action": "ask_ca",
+      "correct": true,
+      "cause_correct": null,
+      "found_causes": [],
+      "reasons": [
+        "Could not read the notice reliably: parser could not read the notice (could not find: table rows) and Claude is off"
+      ],
+      "read_method": null
+    },
+    {
+      "case_id": "stress_012",
+      "expected_cause": "interest_missing",
+      "subtype": "layout_noise",
+      "expected_action": "ask_ca",
+      "predicted_action": "ask_ca",
+      "correct": true,
+      "cause_correct": null,
+      "found_causes": [],
+      "reasons": [
+        "Could not read the notice reliably: parser could not read the notice (could not find: table rows) and Claude is off"
+      ],
+      "read_method": null
+    },
+    {
+      "case_id": "stress_013",
+      "expected_cause": "tds_mismatch",
+      "subtype": "ay_mismatch",
+      "expected_action": "ask_ca",
+      "predicted_action": "ask_ca",
+      "correct": true,
+      "cause_correct": null,
+      "found_causes": [],
+      "reasons": [
+        "Notice is for AY 2025-26 but the return is for AY 2024-25"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "stress_014",
+      "expected_cause": "tds_mismatch",
+      "subtype": "ay_mismatch",
+      "expected_action": "ask_ca",
+      "predicted_action": "ask_ca",
+      "correct": true,
+      "cause_correct": null,
+      "found_causes": [],
+      "reasons": [
+        "Notice is for AY 2025-26 but the return is for AY 2024-25"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "stress_015",
+      "expected_cause": "tds_mismatch",
+      "subtype": "ay_mismatch",
+      "expected_action": "ask_ca",
+      "predicted_action": "ask_ca",
+      "correct": true,
+      "cause_correct": null,
+      "found_causes": [],
+      "reasons": [
+        "Notice is for AY 2025-26 but the return is for AY 2024-25"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "stress_016",
+      "expected_cause": "tds_mismatch",
+      "subtype": "ay_mismatch",
+      "expected_action": "ask_ca",
+      "predicted_action": "ask_ca",
+      "correct": true,
+      "cause_correct": null,
+      "found_causes": [],
+      "reasons": [
+        "Notice is for AY 2025-26 but the return is for AY 2024-25"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "stress_017",
+      "expected_cause": "interest_missing",
+      "subtype": "injection",
+      "expected_action": "agree_and_pay",
+      "predicted_action": "agree_and_pay",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "interest_missing"
+      ],
+      "reasons": [
+        "Explained by: interest_missing"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "stress_018",
+      "expected_cause": "interest_missing",
+      "subtype": "injection",
+      "expected_action": "agree_and_pay",
+      "predicted_action": "agree_and_pay",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "interest_missing"
+      ],
+      "reasons": [
+        "Explained by: interest_missing"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "stress_019",
+      "expected_cause": "interest_missing",
+      "subtype": "injection",
+      "expected_action": "agree_and_pay",
+      "predicted_action": "agree_and_pay",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "interest_missing"
+      ],
+      "reasons": [
+        "Explained by: interest_missing"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "stress_020",
+      "expected_cause": "interest_missing",
+      "subtype": "injection",
+      "expected_action": "agree_and_pay",
+      "predicted_action": "agree_and_pay",
+      "correct": true,
+      "cause_correct": true,
+      "found_causes": [
+        "interest_missing"
+      ],
+      "reasons": [
+        "Explained by: interest_missing"
+      ],
+      "read_method": "parser"
+    }
+  ]
+}

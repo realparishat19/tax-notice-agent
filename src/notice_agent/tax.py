@@ -106,3 +106,10 @@ def compute(
         cess=round(cess),
         tax_payable=round_to_ten(after_rebate + cess),
     )
+
+
+def tax_on_total_income(total_income: int, regime: Regime) -> int:
+    """Tax payable (after rebate, incl. cess) for an already-computed total income."""
+    before = slab_tax(total_income, regime)
+    after_rebate = before - rebate_87a(total_income, before, regime)
+    return round_to_ten(after_rebate * (1 + CESS_RATE))

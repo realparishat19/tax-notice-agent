@@ -1,0 +1,23 @@
+{
+  "assessment_year": "2025-26",
+  "entries": [
+    {
+      "category": "salary",
+      "reported_by": "Coral Infra Services Pvt Ltd",
+      "amount": 1120000,
+      "tds": 104940
+    },
+    {
+      "category": "savings_interest",
+      "reported_by": "Example Bank Ltd",
+      "amount": 10420,
+      "tds": 0
+    },
+    {
+      "category": "deposit_interest",
+      "reported_by": "Example Bank Ltd",
+      "amount": 52470,
+      "tds": 5247
+    }
+  ]
+}

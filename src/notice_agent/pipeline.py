@@ -1,0 +1,46 @@
+"""The whole agent, end to end: mask -> read -> reconcile -> decide.
+
+Every step except the optional Claude fallback is plain code, so the full
+pipeline runs at zero cost.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from .decide import Decision, decide
+from .extract import ExtractionError
+from .masking import mask
+from .models import AIS, TaxReturn
+from .reader import ReadResult, read_notice
+from .reconcile import NET, Finding, reconcile
+
+
+@dataclass
+class Analysis:
+    decision: Decision
+    findings: list[Finding]
+    read: ReadResult | None
+    error: str | None = None
+
+
+def analyse(
+    notice_text: str,
+    tax_return: TaxReturn,
+    ais: AIS,
+    known_values: list[str] | None = None,
+    *,
+    allow_llm: bool = False,
+    client=None,
+) -> Analysis:
+    masked, _mapping = mask(notice_text, known_values=known_values)
+    try:
+        read = read_notice(masked, allow_llm=allow_llm, client=client)
+    except ExtractionError as exc:
+        return Analysis(Decision("ask_ca", [f"Could not read the notice reliably: {exc}"], 0), [], None, str(exc))
+    if read.facts.assessment_year != tax_return.assessment_year:
+        reason = f"Notice is for AY {read.facts.assessment_year} but the return is for AY {tax_return.assessment_year}"
+        return Analysis(Decision("ask_ca", [reason], 0), [], read, reason)
+    findings = reconcile(read.facts, tax_return, ais)
+    net = next(line.department_amount for line in read.facts.lines if line.item == NET)
+    return Analysis(decide(findings, net), findings, read)

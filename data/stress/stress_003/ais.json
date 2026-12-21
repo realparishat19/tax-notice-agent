@@ -1,0 +1,23 @@
+{
+  "assessment_year": "2025-26",
+  "entries": [
+    {
+      "category": "salary",
+      "reported_by": "Delta Pharma Ltd",
+      "amount": 2160000,
+      "tds": 436490
+    },
+    {
+      "category": "savings_interest",
+      "reported_by": "Sample Co-operative Bank",
+      "amount": 4400,
+      "tds": 0
+    },
+    {
+      "category": "deposit_interest",
+      "reported_by": "Sample Co-operative Bank",
+      "amount": 89610,
+      "tds": 8961
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "assessment_year": "2025-26",
+  "entries": [
+    {
+      "category": "salary",
+      "reported_by": "Coral Infra Services Pvt Ltd",
+      "amount": 845000,
+      "tds": 28080
+    },
+    {
+      "category": "savings_interest",
+      "reported_by": "Demo Small Finance Bank",
+      "amount": 5630,
+      "tds": 0
+    },
+    {
+      "category": "deposit_interest",
+      "reported_by": "Demo Small Finance Bank",
+      "amount": 59500,
+      "tds": 5950
+    }
+  ]
+}

@@ -5,7 +5,25 @@ language, checks every number in code against the taxpayer's own records, and
 drafts a response that a human approves. Not tax advice: it says "ask a CA" when
 it should not decide.
 
-Status: Day 3 of 13. Masking, tax calculator, 50-case synthetic eval set, and Claude-based notice extraction with consistency checks are built and unit-tested. The first live extraction eval has not been run yet.
+Status: Day 4 of 13. The full pipeline (mask, read, reconcile, decide) runs end to end at zero cost. Claude is wired in as a fallback reader and unit-tested with a fake client; it has **not** been run live, so no real-Claude accuracy is claimed anywhere below.
+
+## How it works
+
+1. **Mask** personal details (PAN, Aadhaar, accounts, phone, email, names) with rules, before anything else.
+2. **Read** the notice with a plain-code parser. Only if the layout is unfamiliar does it fall back to Claude (structured outputs), and only if Claude is switched on. Either way, the notice's own arithmetic is checked before the numbers are trusted.
+3. **Reconcile**: every changed row must be explained *to the rupee* by the AIS or a tax rule (forgotten interest, TDS not reported, deduction over the cap, arithmetic slip). Anything else is "unexplained".
+4. **Decide** with a fixed rule table: agree and pay, accept a smaller refund, disagree and contact the deductor, or ask a CA (anything unexplained, mixed TDS cases, or a demand above Rs 1 lakh).
+
+## Results (zero-cost runs, parser path, no Claude)
+
+| Set | Cases | Action accuracy | Cause accuracy | "Ask a CA" recall / precision |
+| --- | --- | --- | --- | --- |
+| Main synthetic set (seed 2026) | 50 | 50/50 | 40/40 | 10/10, 10/10 |
+| Stress set (near misses, two causes, odd layout, wrong year, prompt injection) | 20 | 20/20 | 8/8 | 12/12, 12/12 |
+
+**Read these numbers with care.** The same person wrote the generator and the rules, and the notices use a layout the generator invented. So these results show the rules are internally consistent and robust to the stress cases, not that the agent is accurate on real notices. The next steps that would make them meaningful: test the parser on real notice text, and run the Claude reader live on the layout-noise cases.
+
+Reproduce: `python scripts/generate_cases.py && python scripts/eval_pipeline.py && python scripts/eval_pipeline.py --data data/stress`
 
 ## Run the tests
 

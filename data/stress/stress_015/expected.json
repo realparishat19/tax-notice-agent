@@ -1,0 +1,63 @@
+{
+  "case_id": "stress_015",
+  "cause": "tds_mismatch",
+  "subtype": "ay_mismatch",
+  "expected_action": "ask_ca",
+  "regime": "new",
+  "notice_date": "2025-10-06",
+  "din": "CPC/2526/G22/3532301338",
+  "net_payable": 6880,
+  "demand": 6880,
+  "refund": 0,
+  "differing_items": [
+    "Tax Deducted at Source (TDS)",
+    "Net amount payable / (refundable)"
+  ],
+  "lines": [
+    {
+      "item": "Income from Salaries",
+      "taxpayer_amount": 1675000,
+      "department_amount": 1675000
+    },
+    {
+      "item": "Income from Other Sources",
+      "taxpayer_amount": 85900,
+      "department_amount": 85900
+    },
+    {
+      "item": "Gross Total Income",
+      "taxpayer_amount": 1760900,
+      "department_amount": 1760900
+    },
+    {
+      "item": "Deductions under Chapter VI-A",
+      "taxpayer_amount": 0,
+      "department_amount": 0
+    },
+    {
+      "item": "Total Income",
+      "taxpayer_amount": 1760900,
+      "department_amount": 1760900
+    },
+    {
+      "item": "Tax payable (after rebate, incl. cess)",
+      "taxpayer_amount": 227000,
+      "department_amount": 227000
+    },
+    {
+      "item": "Tax Deducted at Source (TDS)",
+      "taxpayer_amount": 208642,
+      "department_amount": 201762
+    },
+    {
+      "item": "Self-assessment tax paid",
+      "taxpayer_amount": 18358,
+      "department_amount": 18358
+    },
+    {
+      "item": "Net amount payable / (refundable)",
+      "taxpayer_amount": 0,
+      "department_amount": 6880
+    }
+  ]
+}
