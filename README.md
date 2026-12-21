@@ -5,7 +5,7 @@ language, checks every number in code against the taxpayer's own records, and
 drafts a response that a human approves. Not tax advice: it says "ask a CA" when
 it should not decide.
 
-Status: Day 5 of 13. The full pipeline (classify, mask, read, reconcile, decide) runs end to end at zero cost, on the real CPC intimation layout. Claude is wired in as a fallback reader and unit-tested with a fake client; it has **not** been run live, so no real-Claude accuracy is claimed anywhere below.
+Status: Day 6 of 13. The full pipeline (classify, mask, read, reconcile, decide) runs end to end at zero cost, on the real CPC intimation layout. Claude is wired in as a fallback reader and unit-tested with a fake client; it has **not** been run live, so no real-Claude accuracy is claimed anywhere below.
 
 ## How it works
 
@@ -99,3 +99,22 @@ under 60; income below Rs 50 lakh; cases avoid the new-regime marginal-relief ba
 
 Known gaps: addresses are masked only when passed in as known values; a 10-digit
 amount written without commas would be masked as a mobile number.
+
+
+## Try the web page (free, runs on your laptop)
+
+```bash
+pip install -e ".[dev]"
+python scripts/generate_cases.py          # synthetic examples, if data/ is empty
+uvicorn notice_agent.web.app:app --app-dir src --reload
+```
+
+Open http://127.0.0.1:8000, paste or upload a notice (text or a text-based PDF), and optionally add your
+return and AIS as JSON. The page explains the notice in plain language, shows each check against your records,
+and writes a draft: a portal response, an email to your employer, or a brief for your CA. You edit the draft and
+press **Approve**; only then can you download it and a calendar reminder for the 30-day deadline.
+Nothing is filed or sent by the tool.
+
+Every analysis and every approval or rejection goes to `audit/audit.jsonl` (git-ignored). The log keeps a
+SHA-256 fingerprint of the masked notice and of the approved text, never the text itself, and records whether
+the person edited the draft. Claude stays off unless `NOTICE_AGENT_ALLOW_LLM=1` is set.
