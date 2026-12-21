@@ -51,6 +51,14 @@ Writes `data/synthetic/case_NNN/` with `notice.txt`, `itr.json`, `ais.json`,
 | Arithmetic error in the return | 5 | agree and pay |
 | Unexplained income, salary conflict, or demand over Rs 1 lakh | 10 | ask a CA |
 
+## Live Claude results
+
+Not run yet. This section will be filled in only from a real run's `results/extraction_*.json`, never by hand-estimating.
+
+| Model | Notices | Read fully correct | Rejected by checks | Cost (USD) | Mean latency |
+| --- | --- | --- | --- | --- | --- |
+| claude-haiku-5-5 | — | — | — | — | — |
+
 ## Run the extraction eval (costs real API credit)
 
 ```bash
