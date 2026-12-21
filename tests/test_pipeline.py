@@ -99,3 +99,10 @@ def test_real_change_without_records_asks_for_them():
     result = analyse(case.notice_text, None, None, [case.profile["name"], case.profile["address"]])
     assert result.decision.action == "ask_ca"
     assert any(f.cause == "records_needed" for f in result.findings)
+
+
+def test_big_demand_reason_is_stated_first_even_when_unexplained():
+    found = [Finding("records_needed", "Total Income", 0)]
+    d = decide(found, net_payable=339_560)
+    assert d.action == "ask_ca"
+    assert "above the Rs 100000 limit" in d.reasons[0]

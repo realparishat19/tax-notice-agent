@@ -32,10 +32,14 @@ def decide(findings: list[Finding], net_payable: int, taxpayer_net: int | None =
             what = f"refund of {-net_payable} confirmed" if net_payable < 0 else "no refund and no demand"
             return Decision("no_action_needed", [f"Return accepted as filed ({what}); differences are only rounding"], net_payable)
         return Decision("agree_and_pay", [f"Return accepted as filed; the {net_payable} you declared is still unpaid"], net_payable)
+    big = net_payable > DEMAND_ESCALATION_THRESHOLD
+    big_reason = f"Demand of Rs {net_payable} is above the Rs {DEMAND_ESCALATION_THRESHOLD} limit for this tool: please see a CA"
     if causes & UNRESOLVED:
-        return Decision("ask_ca", [f"Could not explain: {', '.join(sorted(causes & UNRESOLVED))}"], net_payable)
-    if net_payable > DEMAND_ESCALATION_THRESHOLD:
-        return Decision("ask_ca", [f"Demand of {net_payable} is above the {DEMAND_ESCALATION_THRESHOLD} review threshold"], net_payable)
+        reasons = [big_reason] if big else []
+        reasons.append(f"Could not explain: {', '.join(sorted(causes & UNRESOLVED))}")
+        return Decision("ask_ca", reasons, net_payable)
+    if big:
+        return Decision("ask_ca", [big_reason], net_payable)
     if "tds_mismatch" in causes:
         if len(causes) > 1:
             return Decision("ask_ca", ["TDS mismatch combined with other changes"], net_payable)

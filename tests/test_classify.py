@@ -54,3 +54,22 @@ Why are you getting this communication?
 def test_scrutiny_title_wins_over_earlier_148_mentioned_in_body():
     # Found with a real notice: the body cites section 148, the title says 143(2).
     assert classify(SCRUTINY).section == "143(2)"
+
+
+HINDI_INTIMATION = """धारा 143(1) के तहत सूचना
+केंद्रीकृत प्रसंस्करण केंद्र
+निर्धारण वर्ष 2021-22 के लिए आपके केस में मांग निर्धारित की गई है
+01 कराधान विकल्प 115BAC No No
+02 आय का विवरण कुल आय 10,00,000 10,00,000"""
+
+
+def test_hindi_143_1_title_is_recognised():
+    assert classify(HINDI_INTIMATION).section == "143(1)"
+
+
+def test_hindi_notice_fails_safe_without_claude():
+    # The parser only knows the English layout: it must refuse, not guess.
+    result = analyse(HINDI_INTIMATION)
+    assert result.decision.action == "ask_ca"
+    assert result.read is None
+    assert "could not read" in result.decision.reasons[0].lower()
