@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tax notice agent demo</title>
+<meta name="claude:search" content="A working demo of an agent that reads Indian income-tax 143(1) intimations. Pick a synthetic example notice, see the plain-language explanation, the checks against the taxpayer's records, the recommended action and an editable draft reply that the person approves. A replay of saved results, styled like a control panel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--panel:light-dark(#d5dbe0,#22272c);--ink:light-dark(#0d0f11,#eef1f3);--soft:light-dark(#4b545c,#a7b0b8);--line:light-dark(#b9c1c8,#39414a);--red:#e8251a;--ok:light-dark(#1b7f3b,#4cc777);--warn:light-dark(#8a5a00,#f0b84a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:#0d0f11;color:#fff;padding:22px 20px}
+header div,main{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(28px,4vw,44px)}h2{font-size:20px;margin:28px 0 10px}
+header p{color:#c9d0d6;margin:8px 0 0;max-width:70ch}
+main{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;padding:20px 16px 48px}
+nav{background:var(--panel);padding:14px;align-self:start}
+nav h2{margin:0 0 10px;font-size:16px}
+nav button{display:block;width:100%;text-align:start;min-height:44px;margin:0 0 6px;padding:8px 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+nav button[aria-pressed=true]{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red);font-weight:600}
+nav small{display:block;color:var(--soft);font-size:13px}
+button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.verdict{background:var(--panel);padding:18px 20px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline}
+.verdict b{font-family:"Inter Tight",sans-serif;font-size:clamp(24px,3vw,34px);line-height:1.1}
+.verdict span{color:var(--soft);font-size:14px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:8px;vertical-align:middle}
+ul{padding-inline-start:20px}li{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:start;vertical-align:top}th{font-size:13px;color:var(--soft);font-weight:600}
+textarea{width:100%;min-height:300px;font:14px/1.5 ui-monospace,Menlo,monospace;padding:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.act{min-height:44px;padding:0 18px;font:600 16px Inter,sans-serif;border:0;cursor:pointer}
+.go{background:var(--red);color:#fff}.no{background:var(--panel);color:var(--ink)}
+.note{color:var(--soft);font-size:14px}
+pre{overflow-x:auto;background:var(--panel);padding:12px;font-size:13px;white-space:pre}
+.status{padding:12px 14px;border-inline-start:4px solid var(--red);background:var(--panel);margin-top:10px}
+.status[hidden]{display:none}
+details summary{cursor:pointer;font-weight:600;min-height:32px}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+<header><div>
+<h1>Tax notice agent: live demo</h1>
+<p>Pick an example income-tax notice. The agent explains it, checks every changed figure against the person's own records, picks one action from fixed rules, and drafts a reply that a person edits and approves.</p>
+</div></header>
+<main>
+<nav aria-label="Examples"><h2>Example notices</h2><div id="list"></div>
+<p class="note">All examples are synthetic: made-up people and numbers. This page replays results the agent produced; no AI or server is called.</p></nav>
+<section id="view" aria-live="polite"></section>
+</main>
+<script>
+{
+const DATA = /*DATA*/[];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tone = a => a === 'ask_ca' ? 'var(--red)' : (a === 'no_action_needed' || a === 'accept_adjustment') ? 'var(--ok)' : 'var(--warn)';
+const list = document.getElementById('list'), view = document.getElementById('view');
+list.innerHTML = DATA.map((c, i) => `<button type="button" data-i="${i}" aria-pressed="false">${esc(c.label)}<small>${esc(c.title)}</small></button>`).join('');
+function show(i) {
+  const c = DATA[i];
+  list.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.i == i));
+  const rows = c.findings.length ? c.findings.map(f => `<tr><td>${esc(f.what)}</td><td>${esc(f.row)}</td><td>${esc(f.amount)}</td><td>${esc(f.evidence)}</td></tr>`).join('') : '<tr><td>No figures were checked</td><td></td><td></td><td></td></tr>';
+  view.innerHTML = `
+  <div class="verdict"><b><span class="dot" style="background:${tone(c.action)}"></span>${esc(c.title)}</b>
+  <span>${c.action === c.expected ? 'Matches the expected answer for this test case' : 'Differs from the expected answer: ' + esc(c.expected)}</span></div>
+  <h2>What the notice says</h2><ul>${c.explain.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+  <h2>Checks against the person's records</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>Finding</th><th>Row</th><th>Amount</th><th>Evidence</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <p class="note">Read by: ${esc(c.reader)}. The action comes from a rule table in code, never from the model.</p>
+  <h2>Draft: edit it, then approve</h2>
+  <textarea id="draft" aria-label="Draft reply">${esc(c.draft)}</textarea>
+  <div class="row"><button class="act go" id="approve" type="button">Approve</button><button class="act no" id="reject" type="button">Reject</button></div>
+  <div class="status" id="status" hidden></div>
+  <h2>The notice</h2>
+  <details><summary>Original text</summary><pre>${esc(c.notice)}</pre></details>
+  <details><summary>What the agent actually reads (personal details masked)</summary><pre>${esc(c.masked)}</pre></details>`;
+  const st = document.getElementById('status'), ta = document.getElementById('draft');
+  document.getElementById('approve').addEventListener('click', async () => {
+    const edited = ta.value.trim() !== c.draft.trim();
+    st.hidden = false;
+    st.innerHTML = `<b>Approved${edited ? ' (with your edits)' : ''}.</b> In the full app you now download this text${c.deadline ? ' and a calendar reminder for ' + esc(c.deadline) : ''}, and the audit log records the approval. Nothing is filed or sent. <button class="act no" id="copy" type="button">Copy text</button>`;
+    document.getElementById('copy').addEventListener('click', async e => {
+      try { await navigator.clipboard.writeText(ta.value); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'Copy blocked: select the text instead'; }
+    });
+  });
+  document.getElementById('reject').addEventListener('click', () => { st.hidden = false; st.innerHTML = '<b>Rejected.</b> Nothing is saved except an audit entry.'; });
+  try { localStorage.setItem('tna-case', i); } catch {}
+}
+list.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.i); });
+let start = 0; try { start = +(localStorage.getItem('tna-case') || 0); } catch {}
+show(DATA[start] ? start : 0);
+}
+</script>
+</body>
+</html>
