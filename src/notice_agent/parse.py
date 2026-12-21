@@ -15,7 +15,7 @@ from .layout import FEE, NET, PAID, TAX, TOTAL, canonical_item
 from .models import NoticeFacts, NoticeLine
 
 _ROW = re.compile(r"^\s*0?\d\s+(?P<label>.*?\D)\s+(?P<tp>[\d,]+)\s+(?P<dept>[\d,]+)\s*$")
-_DIN = re.compile(r"\bDIN\s*:?\s*(?P<din>CPC/\S+)", re.IGNORECASE)
+_DIN = re.compile(r"\bDIN\s*:?\s*(?P<din>CPC/[A-Z0-9/]{4,40})(?![A-Za-z0-9/])", re.IGNORECASE)
 _DATE = re.compile(r"Intimation\s+Order\s+Date\s*:?\s*(?P<date>\d{2}/\d{2}/\d{4})", re.IGNORECASE)
 _AY = re.compile(r"\bA\.?Y\.?\s*:?\s*(?P<ay>\d{4}-\d{2})\b", re.IGNORECASE)
 _BANNER = re.compile(r"You have a (?P<kind>Refund|Demand)|No Demand\s*/\s*No Refund", re.IGNORECASE)

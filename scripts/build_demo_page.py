@@ -66,7 +66,8 @@ def run(set_name: str, case_id: str, key: str) -> dict:
         "action": a.decision.action,
         "title": ACTION_TITLES[a.decision.action],
         "expected": expected["expected_action"],
-        "explain": explain(a),
+        "explain": [x for x in explain(a) if not x.startswith("Warning: ")],
+        "warnings": a.warnings,
         "findings": [
             {"what": _CAUSE_TEXT[f.cause], "row": f.item, "amount": rupees(f.amount), "evidence": "; ".join(f.evidence)}
             for f in a.findings

@@ -50,7 +50,7 @@ body{font-family:system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0
 h1{font-size:1.6rem}h2{font-size:1.15rem;margin-top:2rem}
 textarea{width:100%;font-family:ui-monospace,monospace;font-size:.85rem}
 .box{border:1px solid #d0d7de;border-radius:8px;padding:1rem;margin:1rem 0}
-.action{font-size:1.2rem;font-weight:600;padding:.8rem 1rem;border-radius:8px}
+.action{margin:.5rem 0;font-size:1.2rem;font-weight:600;padding:.8rem 1rem;border-radius:8px}
 .ok{background:#dafbe1}.pay{background:#fff8c5}.ca{background:#ffebe9}
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #d0d7de;padding:.35rem;text-align:left;vertical-align:top}
 button{font-size:1rem;padding:.5rem 1rem;margin-right:.5rem;cursor:pointer}
@@ -186,7 +186,8 @@ def result(case_id: str) -> HTMLResponse:
     a = case.analysis
     action = a.decision.action
     tone = "ok" if action in ("no_action_needed", "accept_adjustment") else "ca" if action == "ask_ca" else "pay"
-    bullets = "".join(f"<li>{escape(x)}</li>" for x in explain(a))
+    bullets = "".join(f"<li>{escape(x)}</li>" for x in explain(a) if not x.startswith("Warning: "))
+    warn = "".join(f"<div class='action ca'>{escape(w)}</div>" for w in a.warnings)
     findings = "".join(
         f"<tr><td>{escape(_CAUSE_TEXT[f.cause])}</td><td>{escape(f.item)}</td><td>{escape(rupees(f.amount))}</td>"
         f"<td>{escape('; '.join(f.evidence))}</td></tr>"
@@ -195,7 +196,7 @@ def result(case_id: str) -> HTMLResponse:
     reader = a.read.method if a.read else "did not read"
     body = f"""
 <h1>What your notice says</h1>
-<div class='action {tone}'>Recommended: {escape(ACTION_TITLES[action])}</div>
+{warn}<div class='action {tone}'>Recommended: {escape(ACTION_TITLES[action])}</div>
 <ul>{bullets}</ul>
 <h2>Checks against your records</h2>
 <table><tr><th>Finding</th><th>Row</th><th>Amount</th><th>Evidence</th></tr>{findings}</table>

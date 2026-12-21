@@ -40,6 +40,7 @@ class AuditLog:
             "action": a.decision.action,
             "causes": sorted({f.cause for f in a.findings}),
             "net_payable": a.decision.net_payable,
+            "warnings": len(a.warnings),
         })
 
     def decided(self, case_id: str, approved: bool, draft_text: str, edited: bool) -> dict:

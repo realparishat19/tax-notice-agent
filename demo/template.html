@@ -38,6 +38,7 @@ textarea{width:100%;min-height:300px;font:14px/1.5 ui-monospace,Menlo,monospace;
 pre{overflow-x:auto;background:var(--panel);padding:12px;font-size:13px;white-space:pre}
 .status{padding:12px 14px;border-inline-start:4px solid var(--red);background:var(--panel);margin-top:10px}
 .status[hidden]{display:none}
+#view>.status:first-child{margin:0 0 12px}
 details summary{cursor:pointer;font-weight:600;min-height:32px}
 @media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
@@ -65,6 +66,7 @@ function show(i) {
   list.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.i == i));
   const rows = c.findings.length ? c.findings.map(f => `<tr><td>${esc(f.what)}</td><td>${esc(f.row)}</td><td>${esc(f.amount)}</td><td>${esc(f.evidence)}</td></tr>`).join('') : '<tr><td>No figures were checked</td><td></td><td></td><td></td></tr>';
   view.innerHTML = `
+  ${c.warnings.map(w => `<div class="status"><b>Warning.</b> ${esc(w)}</div>`).join('')}
   <div class="verdict"><b><span class="dot" style="background:${tone(c.action)}"></span>${esc(c.title)}</b>
   <span>${c.action === c.expected ? 'Matches the expected answer for this test case' : 'Differs from the expected answer: ' + esc(c.expected)}</span></div>
   <h2>What the notice says</h2><ul>${c.explain.map(x => `<li>${esc(x)}</li>`).join('')}</ul>

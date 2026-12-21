@@ -65,9 +65,9 @@ def deadline(a: Analysis) -> date | None:
 
 def explain(a: Analysis) -> list[str]:
     """Plain-language bullet points."""
-    out: list[str] = []
+    out: list[str] = [f"Warning: {w}" for w in a.warnings]
     if a.read is None:
-        return [a.decision.reasons[0]]
+        return out + [a.decision.reasons[0]]
     f = a.read.facts
     net = a.decision.net_payable
     result = f"a demand of {rupees(net)}" if net > 0 else f"a refund of {rupees(-net)}" if net < 0 else "no demand and no refund"
@@ -141,7 +141,7 @@ def _why(a: Analysis) -> str:
 
 
 def _ca_brief(a: Analysis) -> str:
-    lines = ["Brief for my CA", ""]
+    lines = ["Brief for my CA", ""] + [f"Warning: {w}" for w in a.warnings] + ([""] if a.warnings else [])
     if a.notice_type:
         lines.append(f"Notice type: {a.notice_type.name} (section {a.notice_type.section}).")
     if a.read is not None:
