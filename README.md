@@ -37,8 +37,8 @@ Writes `data/synthetic/case_NNN/` with `notice.txt`, `itr.json`, `ais.json`,
 
 ```bash
 cp .env.example .env        # then put your ANTHROPIC_API_KEY in .env
-.venv/bin/python scripts/eval_extraction.py --model claude-opus-5-5 --limit 5   # small first
-.venv/bin/python scripts/eval_extraction.py --model claude-opus-5-5             # all 50
+.venv/bin/python scripts/eval_extraction.py --limit 5     # Haiku, 5 cases first
+.venv/bin/python scripts/eval_extraction.py               # all 50, stops at US$0.25
 ```
 
 Results land in `results/`. Every number reported below comes from these files.

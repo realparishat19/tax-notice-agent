@@ -17,7 +17,8 @@ from pydantic import BaseModel, ValidationError
 
 from .models import NoticeFacts, NoticeLine
 
-DEFAULT_MODEL = os.environ.get("NOTICE_AGENT_MODEL", "claude-opus-5-5")
+# Haiku by default: the project's whole API budget is about US$1.
+DEFAULT_MODEL = os.environ.get("NOTICE_AGENT_MODEL", "claude-haiku-5-5")
 
 # US dollars per million tokens (input, output). Check current prices at
 # https://platform.claude.com/docs before quoting costs.

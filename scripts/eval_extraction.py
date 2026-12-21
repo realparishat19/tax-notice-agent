@@ -1,10 +1,10 @@
 """Measure how accurately Claude reads the synthetic notices.
 
-    python scripts/eval_extraction.py --model claude-opus-5-5 --limit 50
+    python scripts/eval_extraction.py --limit 5        # Haiku, first sanity check
 
 Needs ANTHROPIC_API_KEY in the environment or in a local .env file (never commit it).
 Writes per-case results to results/ and prints a summary. Costs real money:
-roughly a couple of US cents per notice on Opus; check your spend limit first.
+estimated ~US$0.02 for all 50 on Haiku, ~US$1 on Opus. --max-cost-usd stops the run early.
 """
 
 import argparse
@@ -25,6 +25,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--model", default=DEFAULT_MODEL)
 parser.add_argument("--limit", type=int, default=50)
 parser.add_argument("--data", type=Path, default=Path("data/synthetic"))
+parser.add_argument("--max-cost-usd", type=float, default=0.25, help="stop the run once spend passes this")
 args = parser.parse_args()
 
 load_dotenv()
@@ -33,8 +34,11 @@ case_dirs = sorted(p for p in args.data.iterdir() if p.is_dir())[: args.limit]
 if not case_dirs:
     sys.exit(f"no cases in {args.data}; run scripts/generate_cases.py first")
 
-rows, field_hits, field_total = [], 0, 0
+rows, field_hits, field_total, spent = [], 0, 0, 0.0
 for d in case_dirs:
+    if spent >= args.max_cost_usd:
+        print(f"stopping: spent ${spent:.4f}, budget ${args.max_cost_usd}")
+        break
     expected = json.loads((d / "expected.json").read_text())
     profile = json.loads((d / "profile.json").read_text())
     masked, _ = mask((d / "notice.txt").read_text(), known_values=[profile["name"], profile["address"]])
@@ -51,6 +55,7 @@ for d in case_dirs:
             latency_s=result.usage.latency_s,
             cost_usd=result.usage.cost_usd,
         )
+        spent += result.usage.cost_usd or 0
         field_hits += sum(scores.values())
         field_total += len(scores)
     except ExtractionError as exc:
