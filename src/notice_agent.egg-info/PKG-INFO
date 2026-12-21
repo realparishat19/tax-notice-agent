@@ -1,8 +1,0 @@
-Metadata-Version: 2.4
-Name: notice-agent
-Version: 0.1.0
-Summary: Explains Indian income-tax 143(1) intimations, checks the numbers in code, and drafts a response for human approval.
-Requires-Python: >=3.12
-Requires-Dist: pydantic>=2.7
-Provides-Extra: dev
-Requires-Dist: pytest>=8; extra == "dev"
