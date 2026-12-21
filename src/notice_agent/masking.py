@@ -36,8 +36,10 @@ _ACCOUNT = re.compile(
     re.IGNORECASE,
 )
 
-# Indian mobile: optional +91 / 0 prefix, 10 digits starting 6-9.
-_MOBILE = re.compile(r"(?<![\d,])(?:\+91[ -]?|0)?[6-9]\d{9}(?![\d,])")
+# Indian mobile: optional +91 / 0 prefix, 10 digits starting 6-9. It must stand
+# alone: a digit run inside a reference like "CPC/2526/G22/7814055142" (the
+# notice's DIN) is an identifier we need, not a phone number.
+_MOBILE = re.compile(r"(?<![\w/,.\-])(?:\+91[ -]?|0)?[6-9]\d{9}(?![\w/,])")
 
 _EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 

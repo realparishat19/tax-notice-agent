@@ -82,3 +82,9 @@ def test_mask_then_unmask_round_trips():
     for original in mapping.values():
         assert original not in masked
     assert unmask(masked, mapping) == text
+
+
+def test_digits_inside_a_reference_number_are_not_a_mobile():
+    # Found by the synthetic notices: the DIN was being masked as a phone number.
+    text = "DIN: CPC/2526/G22/7814055142"
+    assert mask(text)[0] == text

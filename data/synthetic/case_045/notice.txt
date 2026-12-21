@@ -1,0 +1,39 @@
+INCOME TAX DEPARTMENT
+Centralized Processing Center, Bengaluru
+
+Communication Reference No. / DIN: CPC/2526/G22/9182263243
+Date: 06/12/2025
+
+To,
+Meera Sharma
+Flat 402, Example Residency, Pune 411001
+Email: meera.sharma45@example.com
+
+PAN: EKEPS0435D
+Assessment Year: 2025-26
+Acknowledgement Number of return: 272527621821130
+Status: Individual    Residential Status: Resident
+
+Subject: Intimation under section 143(1) of the Income-tax Act, 1961
+
+Your return of income for the above assessment year has been processed.
+The comparison of income and tax as per your return and as computed
+under section 143(1) is given below. Amounts in Rupees.
+
+    Particulars                                As provided by    As computed
+                                                     taxpayer     u/s 143(1)
+ 1. Income from Salaries                            17,70,000      17,70,000
+ 2. Income from Other Sources                           1,940       5,95,160
+ 3. Gross Total Income                              17,71,940      23,65,160
+ 4. Deductions under Chapter VI-A                           0              0
+ 5. Total Income                                    17,71,940      23,65,160
+ 6. Tax payable (after rebate, incl. cess)           2,30,450       4,15,530
+ 7. Tax Deducted at Source (TDS)                     2,29,840       2,89,162
+ 8. Self-assessment tax paid                              610            610
+ 9. Net amount payable / (refundable)                       0       1,25,758
+
+A negative net amount means a refund. If any amount is payable, it may be
+paid or, if you disagree, you may respond on the e-filing portal under
+Pending Actions > Response to Outstanding Demand.
+
+This is a computer generated intimation and does not require a signature.

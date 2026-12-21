@@ -1,0 +1,67 @@
+{
+  "case_id": "case_008",
+  "cause": "interest_missing",
+  "subtype": "interest_missing",
+  "expected_action": "agree_and_pay",
+  "regime": "new",
+  "notice_date": "2025-09-12",
+  "din": "CPC/2526/G22/5295886288",
+  "net_payable": 66,
+  "demand": 66,
+  "refund": 0,
+  "differing_items": [
+    "Income from Other Sources",
+    "Gross Total Income",
+    "Total Income",
+    "Tax payable (after rebate, incl. cess)",
+    "Tax Deducted at Source (TDS)",
+    "Net amount payable / (refundable)"
+  ],
+  "lines": [
+    {
+      "item": "Income from Salaries",
+      "taxpayer_amount": 895000,
+      "department_amount": 895000
+    },
+    {
+      "item": "Income from Other Sources",
+      "taxpayer_amount": 10200,
+      "department_amount": 26340
+    },
+    {
+      "item": "Gross Total Income",
+      "taxpayer_amount": 905200,
+      "department_amount": 921340
+    },
+    {
+      "item": "Deductions under Chapter VI-A",
+      "taxpayer_amount": 0,
+      "department_amount": 0
+    },
+    {
+      "item": "Total Income",
+      "taxpayer_amount": 905200,
+      "department_amount": 921340
+    },
+    {
+      "item": "Tax payable (after rebate, incl. cess)",
+      "taxpayer_amount": 42140,
+      "department_amount": 43820
+    },
+    {
+      "item": "Tax Deducted at Source (TDS)",
+      "taxpayer_amount": 41080,
+      "department_amount": 42694
+    },
+    {
+      "item": "Self-assessment tax paid",
+      "taxpayer_amount": 1060,
+      "department_amount": 1060
+    },
+    {
+      "item": "Net amount payable / (refundable)",
+      "taxpayer_amount": 0,
+      "department_amount": 66
+    }
+  ]
+}

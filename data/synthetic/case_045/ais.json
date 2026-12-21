@@ -1,0 +1,23 @@
+{
+  "assessment_year": "2025-26",
+  "entries": [
+    {
+      "category": "salary",
+      "reported_by": "Bluefin Analytics Ltd",
+      "amount": 1845000,
+      "tds": 229840
+    },
+    {
+      "category": "savings_interest",
+      "reported_by": "Demo Small Finance Bank",
+      "amount": 1940,
+      "tds": 0
+    },
+    {
+      "category": "deposit_interest",
+      "reported_by": "Demo Small Finance Bank",
+      "amount": 593220,
+      "tds": 59322
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "assessment_year": "2025-26",
+  "entries": [
+    {
+      "category": "salary",
+      "reported_by": "Asterix Software Pvt Ltd",
+      "amount": 850000,
+      "tds": 28600
+    },
+    {
+      "category": "savings_interest",
+      "reported_by": "Sample Co-operative Bank",
+      "amount": 9970,
+      "tds": 0
+    },
+    {
+      "category": "deposit_interest",
+      "reported_by": "Sample Co-operative Bank",
+      "amount": 71470,
+      "tds": 7147
+    }
+  ]
+}

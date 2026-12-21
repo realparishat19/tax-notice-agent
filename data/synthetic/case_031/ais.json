@@ -1,0 +1,23 @@
+{
+  "assessment_year": "2025-26",
+  "entries": [
+    {
+      "category": "salary",
+      "reported_by": "Bluefin Analytics Ltd",
+      "amount": 1500000,
+      "tds": 130000
+    },
+    {
+      "category": "savings_interest",
+      "reported_by": "Sample Co-operative Bank",
+      "amount": 14270,
+      "tds": 0
+    },
+    {
+      "category": "deposit_interest",
+      "reported_by": "Sample Co-operative Bank",
+      "amount": 42070,
+      "tds": 4207
+    }
+  ]
+}

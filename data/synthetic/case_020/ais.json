@@ -1,0 +1,23 @@
+{
+  "assessment_year": "2025-26",
+  "entries": [
+    {
+      "category": "salary",
+      "reported_by": "Asterix Software Pvt Ltd",
+      "amount": 1015000,
+      "tds": 31080
+    },
+    {
+      "category": "savings_interest",
+      "reported_by": "Demo Small Finance Bank",
+      "amount": 13670,
+      "tds": 0
+    },
+    {
+      "category": "deposit_interest",
+      "reported_by": "Demo Small Finance Bank",
+      "amount": 25050,
+      "tds": 2505
+    }
+  ]
+}

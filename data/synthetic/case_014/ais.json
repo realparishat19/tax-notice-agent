@@ -1,0 +1,23 @@
+{
+  "assessment_year": "2025-26",
+  "entries": [
+    {
+      "category": "salary",
+      "reported_by": "Coral Infra Services Pvt Ltd",
+      "amount": 1660000,
+      "tds": 172120
+    },
+    {
+      "category": "savings_interest",
+      "reported_by": "Sample Co-operative Bank",
+      "amount": 6890,
+      "tds": 0
+    },
+    {
+      "category": "deposit_interest",
+      "reported_by": "Sample Co-operative Bank",
+      "amount": 53310,
+      "tds": 5331
+    }
+  ]
+}
