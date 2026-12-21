@@ -9,6 +9,7 @@ Status: Day 4 of 13. The full pipeline (mask, read, reconcile, decide) runs end 
 
 ## How it works
 
+0. **Classify** the notice by the section in its subject line. Only 143(1) intimations go further; a summons (131), reassessment (148/148A), scrutiny (143(2)) and others are named and sent to a CA, with no numbers interpreted.
 1. **Mask** personal details (PAN, Aadhaar, accounts, phone, email, names) with rules, before anything else.
 2. **Read** the notice with a plain-code parser. Only if the layout is unfamiliar does it fall back to Claude (structured outputs), and only if Claude is switched on. Either way, the notice's own arithmetic is checked before the numbers are trusted.
 3. **Reconcile**: every changed row must be explained *to the rupee* by the AIS or a tax rule (forgotten interest, TDS not reported, deduction over the cap, arithmetic slip). Anything else is "unexplained".

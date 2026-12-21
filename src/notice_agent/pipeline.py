@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from .classify import NoticeType, classify
 from .decide import Decision, decide
 from .extract import ExtractionError
 from .masking import mask
@@ -22,6 +23,7 @@ class Analysis:
     findings: list[Finding]
     read: ReadResult | None
     error: str | None = None
+    notice_type: NoticeType | None = None
 
 
 def analyse(
@@ -34,6 +36,10 @@ def analyse(
     client=None,
 ) -> Analysis:
     masked, _mapping = mask(notice_text, known_values=known_values)
+    kind = classify(masked)
+    if not kind.supported:
+        reason = f"This is a {kind.name} (section {kind.section}), which this agent does not handle. {kind.note}"
+        return Analysis(Decision("ask_ca", [reason], 0), [], None, reason, kind)
     try:
         read = read_notice(masked, allow_llm=allow_llm, client=client)
     except ExtractionError as exc:
@@ -43,4 +49,4 @@ def analyse(
         return Analysis(Decision("ask_ca", [reason], 0), [], read, reason)
     findings = reconcile(read.facts, tax_return, ais)
     net = next(line.department_amount for line in read.facts.lines if line.item == NET)
-    return Analysis(decide(findings, net), findings, read)
+    return Analysis(decide(findings, net), findings, read, notice_type=kind)
