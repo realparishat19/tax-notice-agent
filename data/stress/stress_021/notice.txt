@@ -1,0 +1,21 @@
+Intimation u/s 143(1)
+CENTRALIZED PROCESSING CENTER
+INCOME TAX DEPARTMENT
+Name Priya Gupta
+Address Flat 512, Example Residency, Bengaluru 560034
+Email priya.gupta21@example.com
+PAN TDEPG6001Z | AY 2025-26 | Ack. No. 824430882413592 | DIN CPC/2526/G22/8619058709
+You have a Refund for A.Y. 2025-26
+* Amount of Refund : Rs 9,540
+ITR Form Type ITR1 Original
+Date of Filing Original Return 31/07/2025
+Intimation Order Date 04/09/2025
+Status Individual Residential Status Resident
+RETURN DETAILS
+Sl.No. Particulars Reporting Heads As provided by Taxpayer As Computed u/s 143(1)
+01 Taxation option Opted for 115BAC Yes Yes
+02 Income Details Total Income 16,81,560 16,81,560
+03 Tax Details Tax Liability after relief 1,69,599 1,69,597
+04 Interest and Fee Payable Total Interest And Fee ( 234A, 234B, 234C & 234F ) 2,906 2,906
+05 Pre-paid Taxes Total Taxes Paid ( Advance Tax, TDS, TCS, Self Assessment Tax ) 1,82,046 1,82,046
+06 Refund Details Refund Amount (including 244A interest) 9,540 9,540

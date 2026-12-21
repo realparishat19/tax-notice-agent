@@ -1,0 +1,21 @@
+Intimation u/s 143(1)
+CENTRALIZED PROCESSING CENTER
+INCOME TAX DEPARTMENT
+Name Kavya Iyer
+Address Flat 268, Example Residency, Kolkata 700091
+Email kavya.iyer23@example.com
+PAN HBFPI5690N | AY 2025-26 | Ack. No. 487438734546768 | DIN CPC/2526/G22/1437038831
+You have a Refund for A.Y. 2025-26
+* Amount of Refund : Rs 14,650
+ITR Form Type ITR1 Original
+Date of Filing Original Return 31/07/2025
+Intimation Order Date 08/09/2025
+Status Individual Residential Status Resident
+RETURN DETAILS
+Sl.No. Particulars Reporting Heads As provided by Taxpayer As Computed u/s 143(1)
+01 Taxation option Opted for 115BAC Yes Yes
+02 Income Details Total Income 18,54,960 18,54,960
+03 Tax Details Tax Liability after relief 60,516 60,524
+04 Interest and Fee Payable Total Interest And Fee ( 234A, 234B, 234C & 234F ) 1,112 1,112
+05 Pre-paid Taxes Total Taxes Paid ( Advance Tax, TDS, TCS, Self Assessment Tax ) 76,282 76,282
+06 Refund Details Refund Amount (including 244A interest) 14,650 14,650

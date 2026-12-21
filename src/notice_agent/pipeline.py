@@ -14,7 +14,8 @@ from .extract import ExtractionError
 from .masking import mask
 from .models import AIS, TaxReturn
 from .reader import ReadResult, read_notice
-from .reconcile import NET, Finding, reconcile
+from .layout import NET
+from .reconcile import Finding, reconcile
 
 
 @dataclass
@@ -28,8 +29,8 @@ class Analysis:
 
 def analyse(
     notice_text: str,
-    tax_return: TaxReturn,
-    ais: AIS,
+    tax_return: TaxReturn | None = None,
+    ais: AIS | None = None,
     known_values: list[str] | None = None,
     *,
     allow_llm: bool = False,
@@ -44,7 +45,7 @@ def analyse(
         read = read_notice(masked, allow_llm=allow_llm, client=client)
     except ExtractionError as exc:
         return Analysis(Decision("ask_ca", [f"Could not read the notice reliably: {exc}"], 0), [], None, str(exc))
-    if read.facts.assessment_year != tax_return.assessment_year:
+    if tax_return is not None and read.facts.assessment_year != tax_return.assessment_year:
         reason = f"Notice is for AY {read.facts.assessment_year} but the return is for AY {tax_return.assessment_year}"
         return Analysis(Decision("ask_ca", [reason], 0), [], read, reason)
     findings = reconcile(read.facts, tax_return, ais)

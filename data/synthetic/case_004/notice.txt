@@ -1,39 +1,21 @@
+Intimation u/s 143(1)
+CENTRALIZED PROCESSING CENTER
 INCOME TAX DEPARTMENT
-Centralized Processing Center, Bengaluru
-
-Communication Reference No. / DIN: CPC/2526/G22/9698924284
-Date: 13/12/2025
-
-To,
-Meera Kulkarni
-Flat 408, Example Residency, Kolkata 700091
-Email: meera.kulkarni4@example.com
-
-PAN: DNQPK9833P
-Assessment Year: 2025-26
-Acknowledgement Number of return: 962241418802723
-Status: Individual    Residential Status: Resident
-
-Subject: Intimation under section 143(1) of the Income-tax Act, 1961
-
-Your return of income for the above assessment year has been processed.
-The comparison of income and tax as per your return and as computed
-under section 143(1) is given below. Amounts in Rupees.
-
-    Particulars                                As provided by    As computed
-                                                     taxpayer     u/s 143(1)
- 1. Income from Salaries                            17,50,000      17,50,000
- 2. Income from Other Sources                          11,500         68,930
- 3. Gross Total Income                              17,61,500      18,18,930
- 4. Deductions under Chapter VI-A                           0              0
- 5. Total Income                                    17,61,500      18,18,930
- 6. Tax payable (after rebate, incl. cess)           2,27,190       2,45,110
- 7. Tax Deducted at Source (TDS)                     2,23,600       2,29,343
- 8. Self-assessment tax paid                            3,590          3,590
- 9. Net amount payable / (refundable)                       0         12,177
-
-A negative net amount means a refund. If any amount is payable, it may be
-paid or, if you disagree, you may respond on the e-filing portal under
-Pending Actions > Response to Outstanding Demand.
-
-This is a computer generated intimation and does not require a signature.
+Name Meera Kulkarni
+Address Flat 408, Example Residency, Kolkata 700091
+Email meera.kulkarni4@example.com
+PAN DNQPK9833P | AY 2025-26 | Ack. No. 962241418802723 | DIN CPC/2526/G22/9698924284
+You have a Demand for A.Y. 2025-26
+* Amount of Demand : Rs 12,180
+ITR Form Type ITR1 Original
+Date of Filing Original Return 31/07/2025
+Intimation Order Date 13/12/2025
+Status Individual Residential Status Resident
+RETURN DETAILS
+Sl.No. Particulars Reporting Heads As provided by Taxpayer As Computed u/s 143(1)
+01 Taxation option Opted for 115BAC Yes Yes
+02 Income Details Total Income 17,61,500 18,18,930
+03 Tax Details Tax Liability after relief 2,27,190 2,45,110
+04 Interest and Fee Payable Total Interest And Fee ( 234A, 234B, 234C & 234F ) 0 0
+05 Pre-paid Taxes Total Taxes Paid ( Advance Tax, TDS, TCS, Self Assessment Tax ) 2,27,190 2,32,933
+06 Demand Details Demand Amount (including interest) 0 12,180

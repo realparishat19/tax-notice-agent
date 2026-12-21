@@ -5,7 +5,8 @@ from types import SimpleNamespace
 import pytest
 
 from notice_agent.decide import DEMAND_ESCALATION_THRESHOLD, decide
-from notice_agent.extract import ExtractedLine, ExtractedNotice
+from conftest import perfect_extraction
+
 from notice_agent.parse import ParseError, parse_notice
 from notice_agent.pipeline import analyse
 from notice_agent.reconcile import Finding
@@ -13,7 +14,14 @@ from notice_agent.synthetic import generate, generate_stress
 
 
 def run(case, **kw):
-    return analyse(case.notice_text, case.tax_return, case.ais, [case.profile["name"], case.profile["address"]], **kw)
+    records = case.expected.get("records_uploaded", True)
+    return analyse(
+        case.notice_text,
+        case.tax_return if records else None,
+        case.ais if records else None,
+        [case.profile["name"], case.profile["address"]],
+        **kw,
+    )
 
 
 @pytest.mark.parametrize("case", generate(seed=2026), ids=lambda c: c.case_id)
@@ -38,9 +46,7 @@ def test_layout_noise_falls_back_to_claude_when_allowed():
     with pytest.raises(ParseError):
         parse_notice(case.notice_text)
     e = case.expected
-    parsed = ExtractedNotice(
-        assessment_year="2025-26", notice_date=e["notice_date"], din=e["din"], lines=[ExtractedLine(**line) for line in e["lines"]]
-    )
+    parsed = perfect_extraction(case)
     calls = []
 
     def fake_parse(**kwargs):
@@ -78,3 +84,18 @@ def test_decide_refund_means_accept_not_pay():
 def test_decide_tds_mixed_with_other_cause_goes_to_ca():
     found = [Finding("tds_mismatch", "x", -1), Finding("interest_missing", "y", 1)]
     assert decide(found, net_payable=100).action == "ask_ca"
+
+
+def test_rounding_only_refund_needs_no_records_and_no_action():
+    # Mirrors the first real notice: refund confirmed, tax off by a few rupees.
+    for case in (c for c in generate_stress() if c.expected["cause"] == "rounding_only"):
+        result = run(case)
+        assert result.decision.action == "no_action_needed", case.case_id
+        assert {f.cause for f in result.findings} == {"rounding"}
+
+
+def test_real_change_without_records_asks_for_them():
+    case = generate(seed=2026)[0]
+    result = analyse(case.notice_text, None, None, [case.profile["name"], case.profile["address"]])
+    assert result.decision.action == "ask_ca"
+    assert any(f.cause == "records_needed" for f in result.findings)

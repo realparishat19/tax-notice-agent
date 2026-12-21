@@ -1,46 +1,40 @@
 """Step 4: explain each difference using the taxpayer's own records. All code, no model.
 
-For every row where the department disagrees with the return, we look for
-evidence in the AIS or in the tax rules that accounts for it *exactly*. A
-difference we can't account for to the rupee is reported as unexplained,
-which later sends the case to "ask a CA". Exactness is the point: a near-match
-is how a confident wrong answer gets in.
+The CPC intimation only shows a summary (total income, tax, interest and fee,
+taxes paid, net). So we work backwards: which combination of known causes,
+found in the return and the AIS, accounts for each difference *exactly*
+(within Rs 10 rounding)? Anything we can't account for is "unexplained", which
+later sends the case to "ask a CA". A near-match is how a confident wrong
+answer gets in, so near is not good enough.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from itertools import combinations
 from typing import Literal
 
+from .layout import FEE, NET, PAID, ROUNDING_TOLERANCE, TAX, TOTAL
 from .models import AIS, NoticeFacts, TaxReturn
-from .tax import STANDARD_DEDUCTION, allowed_deductions, tax_on_total_income
+from .tax import allowed_deductions, tax_on_total_income
 
 FindingCause = Literal[
     "interest_missing",
     "tds_mismatch",
     "deduction_disallowed",
     "arithmetic_error",
+    "rounding",
     "unexplained_income",
-    "salary_conflict",
     "department_tax_mismatch",
+    "records_needed",
+    "rules_not_encoded",
     "unexplained",
 ]
 
-UNRESOLVED: set[str] = {"unexplained_income", "salary_conflict", "department_tax_mismatch", "unexplained"}
+UNRESOLVED: set[str] = {"unexplained_income", "department_tax_mismatch", "records_needed", "rules_not_encoded", "unexplained"}
 
-SALARY, OTHER, GTI, DED, TOTAL = (
-    "Income from Salaries",
-    "Income from Other Sources",
-    "Gross Total Income",
-    "Deductions under Chapter VI-A",
-    "Total Income",
-)
-TAX, TDS, SAT, NET = (
-    "Tax payable (after rebate, incl. cess)",
-    "Tax Deducted at Source (TDS)",
-    "Self-assessment tax paid",
-    "Net amount payable / (refundable)",
-)
+# Tax rules are encoded for this year only (see tax.py).
+RULES_AY = "2025-26"
 
 
 @dataclass
@@ -51,87 +45,102 @@ class Finding:
     evidence: list[str] = field(default_factory=list)
 
 
-def _rows(facts: NoticeFacts) -> dict[str, tuple[int, int]]:
-    return {line.item: (line.taxpayer_amount, line.department_amount) for line in facts.lines}
+def _close(a: int, b: int) -> bool:
+    return abs(a - b) <= ROUNDING_TOLERANCE
 
 
-def reconcile(facts: NoticeFacts, tax_return: TaxReturn, ais: AIS) -> list[Finding]:
-    rows = _rows(facts)
+def reconcile(facts: NoticeFacts, tax_return: TaxReturn | None, ais: AIS | None) -> list[Finding]:
+    rows = {line.item: (line.taxpayer_amount, line.department_amount) for line in facts.lines}
+    diff = {item: dept - tp for item, (tp, dept) in rows.items()}
     findings: list[Finding] = []
+
+    # Rows that differ by more than rounding.
+    real = {item for item in (TOTAL, TAX, FEE, PAID) if not _close(diff[item], 0)}
+    for item in (TOTAL, TAX, FEE, PAID):
+        if diff[item] and item not in real:
+            findings.append(Finding("rounding", item, diff[item], [f"Differs by Rs {abs(diff[item])}, within Rs {ROUNDING_TOLERANCE} rounding"]))
+    if not real:
+        return findings
+
+    if tax_return is None or ais is None:
+        findings.append(Finding("records_needed", ", ".join(sorted(real)), 0, ["Upload the filed return and AIS to check these changes"]))
+        return findings
+
     regime = tax_return.regime
-    interest_explained_tds = 0
+    interest_tds = 0
 
-    # Salary
-    tp, dept = rows[SALARY]
-    if tp != dept:
-        ais_salary = max(ais.total("salary") - STANDARD_DEDUCTION[regime], 0)
-        cause = "salary_conflict" if dept != ais_salary else "unexplained"
-        findings.append(Finding(cause, SALARY, dept - tp, [f"AIS salary after standard deduction is {ais_salary}"]))
-
-    # Other sources (interest)
-    tp, dept = rows[OTHER]
-    if tp != dept:
+    # Total income: find the set of known causes that adds up to the change.
+    if TOTAL in real:
+        candidates: dict[str, tuple[int, list[str]]] = {}
         ais_interest = ais.total("savings_interest", "deposit_interest")
-        if dept == ais_interest:
-            missing = [e for e in ais.entries if e.category != "salary"]
-            declared = tax_return.interest_income
-            evidence = [f"AIS reports {e.category.replace('_', ' ')} of {e.amount} from {e.reported_by}" for e in missing]
-            evidence.append(f"Return declared interest of {declared}; AIS total is {ais_interest}")
-            findings.append(Finding("interest_missing", OTHER, dept - tp, evidence))
-            # TDS on the forgotten interest is credited back to the taxpayer.
-            interest_explained_tds = sum(e.tds for e in missing) if tax_return.tds_claimed < ais.total_tds else 0
-        else:
-            findings.append(
-                Finding("unexplained_income", OTHER, dept - tp, [f"Department figure {dept} does not match AIS interest {ais_interest}"])
-            )
-
-    # Deductions
-    tp, dept = rows[DED]
-    if tp != dept:
+        missing_interest = ais_interest - tax_return.interest_income
+        if missing_interest > 0:
+            missing_entries = [e for e in ais.entries if e.category != "salary"]
+            ev = [f"AIS reports {e.category.replace('_', ' ')} of {e.amount} from {e.reported_by}" for e in missing_entries]
+            ev.append(f"Return declared interest of {tax_return.interest_income}; AIS total is {ais_interest}")
+            candidates["interest_missing"] = (missing_interest, ev)
+        claimed = tax_return.deduction_80c + tax_return.deduction_80d
         allowed = allowed_deductions(regime, tax_return.deduction_80c, tax_return.deduction_80d)
-        if dept == allowed:
+        if claimed > allowed:
             why = (
                 "Chapter VI-A deductions such as 80C/80D are not allowed in the new regime"
                 if regime == "new"
                 else f"80C is capped at 1,50,000 and 80D at 25,000; claimed 80C {tax_return.deduction_80c}, 80D {tax_return.deduction_80d}"
             )
-            findings.append(Finding("deduction_disallowed", DED, dept - tp, [why]))
-        else:
-            findings.append(Finding("unexplained", DED, dept - tp, [f"Allowed deductions by the rules would be {allowed}"]))
+            candidates["deduction_disallowed"] = (claimed - allowed, [why])
 
-    # TDS
-    tp, dept = rows[TDS]
-    if tp != dept:
-        if dept == ais.total_tds and dept - tp == interest_explained_tds:
-            pass  # already part of interest_missing: TDS on the forgotten deposit interest
-        elif dept == ais.total_tds and dept < tp:
+        match = None
+        for size in range(1, len(candidates) + 1):
+            for combo in combinations(candidates, size):
+                if _close(sum(candidates[c][0] for c in combo), diff[TOTAL]):
+                    match = combo
+                    break
+            if match:
+                break
+        if match:
+            for cause in match:
+                findings.append(Finding(cause, TOTAL, candidates[cause][0], candidates[cause][1]))  # type: ignore[arg-type]
+            if "interest_missing" in match and tax_return.tds_claimed < ais.total_tds:
+                interest_tds = sum(e.tds for e in ais.entries if e.category != "salary")
+        else:
+            findings.append(
+                Finding("unexplained_income", TOTAL, diff[TOTAL], [f"No combination of AIS items or deduction rules adds up to {diff[TOTAL]}"])
+            )
+
+    # Taxes paid.
+    if PAID in real:
+        expected_dept_paid = ais.total_tds + tax_return.self_assessment_tax
+        if not _close(rows[PAID][1], expected_dept_paid):
+            findings.append(Finding("unexplained", PAID, diff[PAID], [f"AIS TDS plus self-assessment tax is {expected_dept_paid}"]))
+        elif interest_tds and _close(diff[PAID], interest_tds):
+            pass  # TDS on the forgotten interest, now credited: part of interest_missing
+        elif diff[PAID] < 0:
             findings.append(
                 Finding(
                     "tds_mismatch",
-                    TDS,
-                    dept - tp,
-                    [f"Return claims TDS of {tp}; AIS shows only {dept}", "Check Form 16 against what the deductor reported"],
+                    PAID,
+                    diff[PAID],
+                    [f"Return claims TDS of {tax_return.tds_claimed}; AIS shows only {ais.total_tds}", "Check Form 16 against what the deductor reported"],
                 )
             )
         else:
-            findings.append(Finding("unexplained", TDS, dept - tp, [f"AIS TDS total is {ais.total_tds}"]))
+            findings.append(Finding("unexplained", PAID, diff[PAID], ["Department credits more tax paid than the return claimed"]))
 
-    # The department's own tax must follow from its own total income.
-    dept_total, dept_tax = rows[TOTAL][1], rows[TAX][1]
-    expected_tax = tax_on_total_income(dept_total, regime)
-    if dept_tax != expected_tax:
-        findings.append(
-            Finding("department_tax_mismatch", TAX, 0, [f"Tax on total income {dept_total} should be {expected_tax}, notice says {dept_tax}"])
-        )
+    if FEE in real:
+        findings.append(Finding("unexplained", FEE, diff[FEE], ["Interest or fee under 234A/B/C/F changed; not modelled"]))
 
-    # Same income, different tax: the taxpayer's own arithmetic.
-    tp_tax = rows[TAX][0]
-    incomes_equal = all(rows[k][0] == rows[k][1] for k in (SALARY, OTHER, DED, TOTAL))
-    if incomes_equal and tp_tax != dept_tax and dept_tax == expected_tax:
-        findings.append(
-            Finding("arithmetic_error", TAX, dept_tax - tp_tax, [f"Correct tax on total income {dept_total} is {expected_tax}; return said {tp_tax}"])
-        )
-
-    if not findings and any(a != b for a, b in rows.values()):
-        findings.append(Finding("unexplained", NET, rows[NET][1] - rows[NET][0], ["Rows differ but no rule explains it"]))
+    # Tax: needs the rules for this year.
+    if TAX in real:
+        if facts.assessment_year != RULES_AY:
+            findings.append(Finding("rules_not_encoded", TAX, diff[TAX], [f"Tax rules are encoded for AY {RULES_AY} only"]))
+        else:
+            expected = tax_on_total_income(rows[TOTAL][1], regime)
+            if not _close(rows[TAX][1], expected):
+                findings.append(
+                    Finding("department_tax_mismatch", TAX, diff[TAX], [f"Tax on total income {rows[TOTAL][1]} should be {expected}, notice says {rows[TAX][1]}"])
+                )
+            elif TOTAL not in real:
+                findings.append(
+                    Finding("arithmetic_error", TAX, diff[TAX], [f"Correct tax on total income {rows[TOTAL][1]} is {expected}; return said {rows[TAX][0]}"])
+                )
     return findings

@@ -6,62 +6,40 @@
   "regime": "new",
   "notice_date": "2025-09-23",
   "din": "CPC/2526/G22/7365368230",
-  "net_payable": 11299,
-  "demand": 11299,
+  "net_payable": 11300,
+  "demand": 11300,
   "refund": 0,
   "differing_items": [
-    "Income from Other Sources",
-    "Gross Total Income",
     "Total Income",
-    "Tax payable (after rebate, incl. cess)",
-    "Tax Deducted at Source (TDS)",
-    "Net amount payable / (refundable)"
+    "Tax Liability after relief",
+    "Total Taxes Paid",
+    "Net payable (+demand / -refund)"
   ],
   "lines": [
-    {
-      "item": "Income from Salaries",
-      "taxpayer_amount": 1585000,
-      "department_amount": 1585000
-    },
-    {
-      "item": "Income from Other Sources",
-      "taxpayer_amount": 6890,
-      "department_amount": 60200
-    },
-    {
-      "item": "Gross Total Income",
-      "taxpayer_amount": 1591890,
-      "department_amount": 1645200
-    },
-    {
-      "item": "Deductions under Chapter VI-A",
-      "taxpayer_amount": 0,
-      "department_amount": 0
-    },
     {
       "item": "Total Income",
       "taxpayer_amount": 1591890,
       "department_amount": 1645200
     },
     {
-      "item": "Tax payable (after rebate, incl. cess)",
+      "item": "Tax Liability after relief",
       "taxpayer_amount": 174270,
       "department_amount": 190900
     },
     {
-      "item": "Tax Deducted at Source (TDS)",
-      "taxpayer_amount": 172120,
-      "department_amount": 177451
-    },
-    {
-      "item": "Self-assessment tax paid",
-      "taxpayer_amount": 2150,
-      "department_amount": 2150
-    },
-    {
-      "item": "Net amount payable / (refundable)",
+      "item": "Total Interest and Fee",
       "taxpayer_amount": 0,
-      "department_amount": 11299
+      "department_amount": 0
+    },
+    {
+      "item": "Total Taxes Paid",
+      "taxpayer_amount": 174270,
+      "department_amount": 179601
+    },
+    {
+      "item": "Net payable (+demand / -refund)",
+      "taxpayer_amount": 0,
+      "department_amount": 11300
     }
   ]
 }

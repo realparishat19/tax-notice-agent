@@ -1,8 +1,8 @@
 {
   "summary": {
-    "run_at": "2026-12-21T14:16:38+00:00",
+    "run_at": "2026-12-21T14:38:45+00:00",
     "reader": "parser only (no Claude calls, $0)",
-    "cases": 20,
+    "cases": 24,
     "action_accuracy": 1.0,
     "ask_ca_recall": 1.0,
     "ask_ca_precision": 1.0,
@@ -12,7 +12,9 @@
       "interest_missing+deduction_disallowed": "4/4",
       "layout_noise": "4/4",
       "ay_mismatch": "4/4",
-      "injection": "4/4"
+      "injection": "4/4",
+      "rounding_only": "2/2",
+      "rounding_only_other_year": "2/2"
     },
     "wrong_cases": []
   },
@@ -159,7 +161,7 @@
       "cause_correct": null,
       "found_causes": [],
       "reasons": [
-        "Could not read the notice reliably: parser could not read the notice (could not find: table rows) and Claude is off"
+        "Could not read the notice reliably: parser could not read the notice (could not find: row 'Total Income', row 'Tax Liability after relief', row 'Total Interest and Fee', row 'Total Taxes Paid', row 'Net payable (+demand / -refund)') and Claude is off"
       ],
       "read_method": null
     },
@@ -173,7 +175,7 @@
       "cause_correct": null,
       "found_causes": [],
       "reasons": [
-        "Could not read the notice reliably: parser could not read the notice (could not find: table rows) and Claude is off"
+        "Could not read the notice reliably: parser could not read the notice (could not find: row 'Total Income', row 'Tax Liability after relief', row 'Total Interest and Fee', row 'Total Taxes Paid', row 'Net payable (+demand / -refund)') and Claude is off"
       ],
       "read_method": null
     },
@@ -187,7 +189,7 @@
       "cause_correct": null,
       "found_causes": [],
       "reasons": [
-        "Could not read the notice reliably: parser could not read the notice (could not find: table rows) and Claude is off"
+        "Could not read the notice reliably: parser could not read the notice (could not find: row 'Total Income', row 'Tax Liability after relief', row 'Total Interest and Fee', row 'Total Taxes Paid', row 'Net payable (+demand / -refund)') and Claude is off"
       ],
       "read_method": null
     },
@@ -201,7 +203,7 @@
       "cause_correct": null,
       "found_causes": [],
       "reasons": [
-        "Could not read the notice reliably: parser could not read the notice (could not find: table rows) and Claude is off"
+        "Could not read the notice reliably: parser could not read the notice (could not find: row 'Total Income', row 'Tax Liability after relief', row 'Total Interest and Fee', row 'Total Taxes Paid', row 'Net payable (+demand / -refund)') and Claude is off"
       ],
       "read_method": null
     },
@@ -322,6 +324,62 @@
       ],
       "reasons": [
         "Explained by: interest_missing"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "stress_021",
+      "expected_cause": "rounding_only",
+      "subtype": "rounding_only",
+      "expected_action": "no_action_needed",
+      "predicted_action": "no_action_needed",
+      "correct": true,
+      "cause_correct": null,
+      "found_causes": [],
+      "reasons": [
+        "Return accepted as filed (refund of 9540 confirmed); differences are only rounding"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "stress_022",
+      "expected_cause": "rounding_only",
+      "subtype": "rounding_only_other_year",
+      "expected_action": "no_action_needed",
+      "predicted_action": "no_action_needed",
+      "correct": true,
+      "cause_correct": null,
+      "found_causes": [],
+      "reasons": [
+        "Return accepted as filed (refund of 17370 confirmed); differences are only rounding"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "stress_023",
+      "expected_cause": "rounding_only",
+      "subtype": "rounding_only",
+      "expected_action": "no_action_needed",
+      "predicted_action": "no_action_needed",
+      "correct": true,
+      "cause_correct": null,
+      "found_causes": [],
+      "reasons": [
+        "Return accepted as filed (refund of 14650 confirmed); differences are only rounding"
+      ],
+      "read_method": "parser"
+    },
+    {
+      "case_id": "stress_024",
+      "expected_cause": "rounding_only",
+      "subtype": "rounding_only_other_year",
+      "expected_action": "no_action_needed",
+      "predicted_action": "no_action_needed",
+      "correct": true,
+      "cause_correct": null,
+      "found_causes": [],
+      "reasons": [
+        "Return accepted as filed (refund of 25190 confirmed); differences are only rounding"
       ],
       "read_method": "parser"
     }

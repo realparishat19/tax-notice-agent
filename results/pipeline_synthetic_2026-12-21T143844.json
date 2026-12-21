@@ -1,6 +1,6 @@
 {
   "summary": {
-    "run_at": "2026-12-21T14:16:03+00:00",
+    "run_at": "2026-12-21T14:38:44+00:00",
     "reader": "parser only (no Claude calls, $0)",
     "cases": 50,
     "action_accuracy": 1.0,
@@ -687,7 +687,7 @@
         "interest_missing"
       ],
       "reasons": [
-        "Demand of 158599 is above the 100000 review threshold"
+        "Demand of 158600 is above the 100000 review threshold"
       ],
       "read_method": "parser"
     },
@@ -700,10 +700,10 @@
       "correct": true,
       "cause_correct": null,
       "found_causes": [
-        "salary_conflict"
+        "unexplained_income"
       ],
       "reasons": [
-        "Could not explain: salary_conflict"
+        "Could not explain: unexplained_income"
       ],
       "read_method": "parser"
     },
@@ -735,7 +735,7 @@
         "interest_missing"
       ],
       "reasons": [
-        "Demand of 125758 is above the 100000 review threshold"
+        "Demand of 125760 is above the 100000 review threshold"
       ],
       "read_method": "parser"
     },
@@ -748,10 +748,10 @@
       "correct": true,
       "cause_correct": null,
       "found_causes": [
-        "salary_conflict"
+        "unexplained_income"
       ],
       "reasons": [
-        "Could not explain: salary_conflict"
+        "Could not explain: unexplained_income"
       ],
       "read_method": "parser"
     },
@@ -783,7 +783,7 @@
         "interest_missing"
       ],
       "reasons": [
-        "Demand of 127112 is above the 100000 review threshold"
+        "Demand of 127110 is above the 100000 review threshold"
       ],
       "read_method": "parser"
     },
@@ -796,10 +796,10 @@
       "correct": true,
       "cause_correct": null,
       "found_causes": [
-        "salary_conflict"
+        "unexplained_income"
       ],
       "reasons": [
-        "Could not explain: salary_conflict"
+        "Could not explain: unexplained_income"
       ],
       "read_method": "parser"
     },

@@ -10,54 +10,33 @@
   "demand": 11330,
   "refund": 0,
   "differing_items": [
-    "Deductions under Chapter VI-A",
     "Total Income",
-    "Tax payable (after rebate, incl. cess)",
-    "Net amount payable / (refundable)"
+    "Tax Liability after relief",
+    "Net payable (+demand / -refund)"
   ],
   "lines": [
-    {
-      "item": "Income from Salaries",
-      "taxpayer_amount": 1835000,
-      "department_amount": 1835000
-    },
-    {
-      "item": "Income from Other Sources",
-      "taxpayer_amount": 49090,
-      "department_amount": 49090
-    },
-    {
-      "item": "Gross Total Income",
-      "taxpayer_amount": 1884090,
-      "department_amount": 1884090
-    },
-    {
-      "item": "Deductions under Chapter VI-A",
-      "taxpayer_amount": 150000,
-      "department_amount": 0
-    },
     {
       "item": "Total Income",
       "taxpayer_amount": 1734090,
       "department_amount": 1884090
     },
     {
-      "item": "Tax payable (after rebate, incl. cess)",
+      "item": "Tax Liability after relief",
       "taxpayer_amount": 218640,
       "department_amount": 265440
     },
     {
-      "item": "Tax Deducted at Source (TDS)",
-      "taxpayer_amount": 254110,
-      "department_amount": 254110
-    },
-    {
-      "item": "Self-assessment tax paid",
+      "item": "Total Interest and Fee",
       "taxpayer_amount": 0,
       "department_amount": 0
     },
     {
-      "item": "Net amount payable / (refundable)",
+      "item": "Total Taxes Paid",
+      "taxpayer_amount": 254110,
+      "department_amount": 254110
+    },
+    {
+      "item": "Net payable (+demand / -refund)",
       "taxpayer_amount": -35470,
       "department_amount": 11330
     }

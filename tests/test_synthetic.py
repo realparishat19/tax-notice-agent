@@ -3,7 +3,7 @@ from collections import Counter
 import pytest
 
 from notice_agent.masking import mask
-from notice_agent.synthetic import DEFAULT_MIX, DEMAND_ESCALATION_THRESHOLD, LINE_ITEMS, generate, indian_format
+from notice_agent.synthetic import DEFAULT_MIX, DEMAND_ESCALATION_THRESHOLD, generate, indian_format
 
 
 @pytest.fixture(scope="module")
@@ -63,9 +63,9 @@ def test_unexplained_income_is_not_in_the_ais(cases):
             assert dept_other > c.ais.total("savings_interest", "deposit_interest")
 
 
-def test_notice_contains_every_line_label(cases):
-    for label in LINE_ITEMS:
-        assert label in cases[0].notice_text
+def test_notice_uses_the_real_cpc_row_labels(cases):
+    for printed in ("Total Income", "Tax Liability after relief", "Total Interest And Fee", "Total Taxes Paid", "Intimation u/s 143(1)"):
+        assert printed in cases[0].notice_text
 
 
 def test_every_notice_is_masked_but_keeps_its_din(cases):

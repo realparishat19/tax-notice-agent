@@ -6,60 +6,39 @@
   "regime": "old",
   "notice_date": "2025-10-12",
   "din": "CPC/2526/G22/8976833782",
-  "net_payable": 1047,
-  "demand": 1047,
+  "net_payable": 1050,
+  "demand": 1050,
   "refund": 0,
   "differing_items": [
-    "Deductions under Chapter VI-A",
     "Total Income",
-    "Tax payable (after rebate, incl. cess)",
-    "Net amount payable / (refundable)"
+    "Tax Liability after relief",
+    "Net payable (+demand / -refund)"
   ],
   "lines": [
-    {
-      "item": "Income from Salaries",
-      "taxpayer_amount": 1815000,
-      "department_amount": 1815000
-    },
-    {
-      "item": "Income from Other Sources",
-      "taxpayer_amount": 44120,
-      "department_amount": 44120
-    },
-    {
-      "item": "Gross Total Income",
-      "taxpayer_amount": 1859120,
-      "department_amount": 1859120
-    },
-    {
-      "item": "Deductions under Chapter VI-A",
-      "taxpayer_amount": 244500,
-      "department_amount": 175000
-    },
     {
       "item": "Total Income",
       "taxpayer_amount": 1614620,
       "department_amount": 1684120
     },
     {
-      "item": "Tax payable (after rebate, incl. cess)",
+      "item": "Tax Liability after relief",
       "taxpayer_amount": 308760,
       "department_amount": 330450
     },
     {
-      "item": "Tax Deducted at Source (TDS)",
-      "taxpayer_amount": 329403,
-      "department_amount": 329403
-    },
-    {
-      "item": "Self-assessment tax paid",
+      "item": "Total Interest and Fee",
       "taxpayer_amount": 0,
       "department_amount": 0
     },
     {
-      "item": "Net amount payable / (refundable)",
-      "taxpayer_amount": -20643,
-      "department_amount": 1047
+      "item": "Total Taxes Paid",
+      "taxpayer_amount": 329403,
+      "department_amount": 329403
+    },
+    {
+      "item": "Net payable (+demand / -refund)",
+      "taxpayer_amount": -20640,
+      "department_amount": 1050
     }
   ]
 }

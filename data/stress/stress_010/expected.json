@@ -6,62 +6,40 @@
   "regime": "new",
   "notice_date": "2025-10-26",
   "din": "CPC/2526/G22/6243691926",
-  "net_payable": 355,
-  "demand": 355,
+  "net_payable": 360,
+  "demand": 360,
   "refund": 0,
   "differing_items": [
-    "Income from Other Sources",
-    "Gross Total Income",
     "Total Income",
-    "Tax payable (after rebate, incl. cess)",
-    "Tax Deducted at Source (TDS)",
-    "Net amount payable / (refundable)"
+    "Tax Liability after relief",
+    "Total Taxes Paid",
+    "Net payable (+demand / -refund)"
   ],
   "lines": [
-    {
-      "item": "Income from Salaries",
-      "taxpayer_amount": 890000,
-      "department_amount": 890000
-    },
-    {
-      "item": "Income from Other Sources",
-      "taxpayer_amount": 7620,
-      "department_amount": 96970
-    },
-    {
-      "item": "Gross Total Income",
-      "taxpayer_amount": 897620,
-      "department_amount": 986970
-    },
-    {
-      "item": "Deductions under Chapter VI-A",
-      "taxpayer_amount": 0,
-      "department_amount": 0
-    },
     {
       "item": "Total Income",
       "taxpayer_amount": 897620,
       "department_amount": 986970
     },
     {
-      "item": "Tax payable (after rebate, incl. cess)",
+      "item": "Tax Liability after relief",
       "taxpayer_amount": 41350,
       "department_amount": 50640
     },
     {
-      "item": "Tax Deducted at Source (TDS)",
-      "taxpayer_amount": 40560,
-      "department_amount": 49495
-    },
-    {
-      "item": "Self-assessment tax paid",
-      "taxpayer_amount": 790,
-      "department_amount": 790
-    },
-    {
-      "item": "Net amount payable / (refundable)",
+      "item": "Total Interest and Fee",
       "taxpayer_amount": 0,
-      "department_amount": 355
+      "department_amount": 0
+    },
+    {
+      "item": "Total Taxes Paid",
+      "taxpayer_amount": 41350,
+      "department_amount": 50285
+    },
+    {
+      "item": "Net payable (+demand / -refund)",
+      "taxpayer_amount": 0,
+      "department_amount": 360
     }
   ],
   "expected_action_with_claude": "agree_and_pay"

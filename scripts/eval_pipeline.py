@@ -21,7 +21,7 @@ args = parser.parse_args()
 data = args.data
 def _cause_ok(expected: dict, found: set[str]) -> bool | None:
     """For cases with a real cause, did we find exactly that cause (and nothing else)?"""
-    if expected["expected_action"] == "ask_ca" and expected["cause"] == "ask_ca":
+    if expected["cause"] in ("ask_ca", "rounding_only"):
         return None
     want = set(expected["subtype"].split("+")) if "+" in expected["subtype"] else {expected["cause"]}
     return found == want if found else None
@@ -31,10 +31,11 @@ rows = []
 for d in sorted(p for p in data.iterdir() if p.is_dir()):
     expected = json.loads((d / "expected.json").read_text())
     profile = json.loads((d / "profile.json").read_text())
+    with_records = expected.get("records_uploaded", True)
     result = analyse(
         (d / "notice.txt").read_text(),
-        TaxReturn.model_validate_json((d / "itr.json").read_text()),
-        AIS.model_validate_json((d / "ais.json").read_text()),
+        TaxReturn.model_validate_json((d / "itr.json").read_text()) if with_records else None,
+        AIS.model_validate_json((d / "ais.json").read_text()) if with_records else None,
         known_values=[profile["name"], profile["address"]],
     )
     rows.append(
@@ -45,8 +46,8 @@ for d in sorted(p for p in data.iterdir() if p.is_dir()):
             "expected_action": expected["expected_action"],
             "predicted_action": result.decision.action,
             "correct": result.decision.action == expected["expected_action"],
-            "cause_correct": _cause_ok(expected, {f.cause for f in result.findings}),
-            "found_causes": sorted({f.cause for f in result.findings}),
+            "cause_correct": _cause_ok(expected, {f.cause for f in result.findings} - {"rounding"}),
+            "found_causes": sorted({f.cause for f in result.findings} - {"rounding"}),
             "reasons": result.decision.reasons,
             "read_method": result.read.method if result.read else None,
         }

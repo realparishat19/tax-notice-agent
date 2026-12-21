@@ -1,39 +1,21 @@
+Intimation u/s 143(1)
+CENTRALIZED PROCESSING CENTER
 INCOME TAX DEPARTMENT
-Centralized Processing Center, Bengaluru
-
-Communication Reference No. / DIN: CPC/2526/G22/2828373937
-Date: 22/12/2025
-
-To,
-Rohan Das
-Flat 270, Example Residency, Kolkata 700091
-Email: rohan.das9@example.com
-
-PAN: EPDPD1822H
-Assessment Year: 2025-26
-Acknowledgement Number of return: 947572561344139
-Status: Individual    Residential Status: Resident
-
-Subject: Intimation under section 143(1) of the Income-tax Act, 1961
-
-Your return of income for the above assessment year has been processed.
-The comparison of income and tax as per your return and as computed
-under section 143(1) is given below. Amounts in Rupees.
-
-    Particulars                                As provided by    As computed
-                                                     taxpayer     u/s 143(1)
-Income from Salaries | Return: 13,10,000 | Processed: 13,10,000
-Income from Other Sources | Return: 8,970 | Processed: 74,020
-Gross Total Income | Return: 13,18,970 | Processed: 13,84,020
-Deductions under Chapter VI-A | Return: 0 | Processed: 0
-Total Income | Return: 13,18,970 | Processed: 13,84,020
-Tax payable (after rebate, incl. cess) | Return: 1,07,950 | Processed: 1,21,480
-Tax Deducted at Source (TDS) | Return: 1,06,080 | Processed: 1,12,585
-Self-assessment tax paid | Return: 1,870 | Processed: 1,870
-Net amount payable / (refundable) | Return: 0 | Processed: 7,025
-
-A negative net amount means a refund. If any amount is payable, it may be
-paid or, if you disagree, you may respond on the e-filing portal under
-Pending Actions > Response to Outstanding Demand.
-
-This is a computer generated intimation and does not require a signature.
+Name Rohan Das
+Address Flat 270, Example Residency, Kolkata 700091
+Email rohan.das9@example.com
+PAN EPDPD1822H | AY 2025-26 | Ack. No. 947572561344139 | DIN CPC/2526/G22/2828373937
+You have a Demand for A.Y. 2025-26
+* Amount of Demand : Rs 7,030
+ITR Form Type ITR1 Original
+Date of Filing Original Return 31/07/2025
+Intimation Order Date 22/12/2025
+Status Individual Residential Status Resident
+RETURN DETAILS
+Sl.No. Particulars Reporting Heads As provided by Taxpayer As Computed u/s 143(1)
+01 Taxation option Opted for 115BAC Yes Yes
+Income Details Total Income | Return: 13,18,970 | Processed: 13,84,020
+Tax Details Tax Liability after relief | Return: 1,07,950 | Processed: 1,21,480
+Interest and Fee Payable Total Interest And Fee ( 234A, 234B, 234C & 234F ) | Return: 0 | Processed: 0
+Pre-paid Taxes Total Taxes Paid ( Advance Tax, TDS, TCS, Self Assessment Tax ) | Return: 1,07,950 | Processed: 1,14,455
+Demand Details Demand Amount (including interest) | Return: 0 | Processed: 7,030

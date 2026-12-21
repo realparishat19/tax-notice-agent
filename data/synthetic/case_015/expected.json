@@ -6,62 +6,40 @@
   "regime": "new",
   "notice_date": "2025-10-16",
   "din": "CPC/2526/G22/4635862875",
-  "net_payable": 3648,
-  "demand": 3648,
+  "net_payable": 3650,
+  "demand": 3650,
   "refund": 0,
   "differing_items": [
-    "Income from Other Sources",
-    "Gross Total Income",
     "Total Income",
-    "Tax payable (after rebate, incl. cess)",
-    "Tax Deducted at Source (TDS)",
-    "Net amount payable / (refundable)"
+    "Tax Liability after relief",
+    "Total Taxes Paid",
+    "Net payable (+demand / -refund)"
   ],
   "lines": [
-    {
-      "item": "Income from Salaries",
-      "taxpayer_amount": 2240000,
-      "department_amount": 2240000
-    },
-    {
-      "item": "Income from Other Sources",
-      "taxpayer_amount": 4730,
-      "department_amount": 21950
-    },
-    {
-      "item": "Gross Total Income",
-      "taxpayer_amount": 2244730,
-      "department_amount": 2261950
-    },
-    {
-      "item": "Deductions under Chapter VI-A",
-      "taxpayer_amount": 0,
-      "department_amount": 0
-    },
     {
       "item": "Total Income",
       "taxpayer_amount": 2244730,
       "department_amount": 2261950
     },
     {
-      "item": "Tax payable (after rebate, incl. cess)",
+      "item": "Tax Liability after relief",
       "taxpayer_amount": 377960,
       "department_amount": 383330
     },
     {
-      "item": "Tax Deducted at Source (TDS)",
-      "taxpayer_amount": 376480,
-      "department_amount": 378202
-    },
-    {
-      "item": "Self-assessment tax paid",
-      "taxpayer_amount": 1480,
-      "department_amount": 1480
-    },
-    {
-      "item": "Net amount payable / (refundable)",
+      "item": "Total Interest and Fee",
       "taxpayer_amount": 0,
-      "department_amount": 3648
+      "department_amount": 0
+    },
+    {
+      "item": "Total Taxes Paid",
+      "taxpayer_amount": 377960,
+      "department_amount": 379682
+    },
+    {
+      "item": "Net payable (+demand / -refund)",
+      "taxpayer_amount": 0,
+      "department_amount": 3650
     }
   ]
 }

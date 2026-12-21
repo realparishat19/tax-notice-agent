@@ -1,0 +1,21 @@
+Intimation u/s 143(1)
+CENTRALIZED PROCESSING CENTER
+INCOME TAX DEPARTMENT
+Name Arjun Nair
+Address Flat 186, Example Residency, Kolkata 700091
+Email arjun.nair24@example.com
+PAN IUDPN0602L | AY 2023-24 | Ack. No. 193631384003670 | DIN CPC/2324/G22/9230637669
+You have a Refund for A.Y. 2023-24
+* Amount of Refund : Rs 25,190
+ITR Form Type ITR1 Original
+Date of Filing Original Return 31/07/2025
+Intimation Order Date 12/12/2025
+Status Individual Residential Status Resident
+RETURN DETAILS
+Sl.No. Particulars Reporting Heads As provided by Taxpayer As Computed u/s 143(1)
+01 Taxation option Opted for 115BAC Yes Yes
+02 Income Details Total Income 11,37,930 11,37,930
+03 Tax Details Tax Liability after relief 1,28,175 1,28,173
+04 Interest and Fee Payable Total Interest And Fee ( 234A, 234B, 234C & 234F ) 0 0
+05 Pre-paid Taxes Total Taxes Paid ( Advance Tax, TDS, TCS, Self Assessment Tax ) 1,53,362 1,53,362
+06 Refund Details Refund Amount (including 244A interest) 25,190 25,190

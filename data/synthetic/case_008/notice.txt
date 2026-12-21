@@ -1,39 +1,21 @@
+Intimation u/s 143(1)
+CENTRALIZED PROCESSING CENTER
 INCOME TAX DEPARTMENT
-Centralized Processing Center, Bengaluru
-
-Communication Reference No. / DIN: CPC/2526/G22/5295886288
-Date: 12/09/2025
-
-To,
-Kavya Bose
-Flat 380, Example Residency, Pune 411001
-Email: kavya.bose8@example.com
-
-PAN: PCUPB4365P
-Assessment Year: 2025-26
-Acknowledgement Number of return: 715406882837148
-Status: Individual    Residential Status: Resident
-
-Subject: Intimation under section 143(1) of the Income-tax Act, 1961
-
-Your return of income for the above assessment year has been processed.
-The comparison of income and tax as per your return and as computed
-under section 143(1) is given below. Amounts in Rupees.
-
-    Particulars                                As provided by    As computed
-                                                     taxpayer     u/s 143(1)
- 1. Income from Salaries                             8,95,000       8,95,000
- 2. Income from Other Sources                          10,200         26,340
- 3. Gross Total Income                               9,05,200       9,21,340
- 4. Deductions under Chapter VI-A                           0              0
- 5. Total Income                                     9,05,200       9,21,340
- 6. Tax payable (after rebate, incl. cess)             42,140         43,820
- 7. Tax Deducted at Source (TDS)                       41,080         42,694
- 8. Self-assessment tax paid                            1,060          1,060
- 9. Net amount payable / (refundable)                       0             66
-
-A negative net amount means a refund. If any amount is payable, it may be
-paid or, if you disagree, you may respond on the e-filing portal under
-Pending Actions > Response to Outstanding Demand.
-
-This is a computer generated intimation and does not require a signature.
+Name Kavya Bose
+Address Flat 380, Example Residency, Pune 411001
+Email kavya.bose8@example.com
+PAN PCUPB4365P | AY 2025-26 | Ack. No. 715406882837148 | DIN CPC/2526/G22/5295886288
+You have a Demand for A.Y. 2025-26
+* Amount of Demand : Rs 70
+ITR Form Type ITR1 Original
+Date of Filing Original Return 31/07/2025
+Intimation Order Date 12/09/2025
+Status Individual Residential Status Resident
+RETURN DETAILS
+Sl.No. Particulars Reporting Heads As provided by Taxpayer As Computed u/s 143(1)
+01 Taxation option Opted for 115BAC Yes Yes
+02 Income Details Total Income 9,05,200 9,21,340
+03 Tax Details Tax Liability after relief 42,140 43,820
+04 Interest and Fee Payable Total Interest And Fee ( 234A, 234B, 234C & 234F ) 0 0
+05 Pre-paid Taxes Total Taxes Paid ( Advance Tax, TDS, TCS, Self Assessment Tax ) 42,140 43,754
+06 Demand Details Demand Amount (including interest) 0 70

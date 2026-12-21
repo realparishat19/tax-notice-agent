@@ -6,61 +6,39 @@
   "regime": "old",
   "notice_date": "2025-12-23",
   "din": "CPC/2526/G22/9349100419",
-  "net_payable": 20,
-  "demand": 20,
+  "net_payable": 30,
+  "demand": 30,
   "refund": 0,
   "differing_items": [
-    "Income from Other Sources",
-    "Gross Total Income",
     "Total Income",
-    "Tax payable (after rebate, incl. cess)",
-    "Net amount payable / (refundable)"
+    "Tax Liability after relief",
+    "Net payable (+demand / -refund)"
   ],
   "lines": [
     {
-      "item": "Income from Salaries",
-      "taxpayer_amount": 2110000,
-      "department_amount": 2110000
-    },
-    {
-      "item": "Income from Other Sources",
-      "taxpayer_amount": 94010,
-      "department_amount": 94070
-    },
-    {
-      "item": "Gross Total Income",
-      "taxpayer_amount": 2204010,
-      "department_amount": 2204070
-    },
-    {
-      "item": "Deductions under Chapter VI-A",
-      "taxpayer_amount": 86000,
-      "department_amount": 86000
-    },
-    {
       "item": "Total Income",
       "taxpayer_amount": 2118010,
-      "department_amount": 2118070
+      "department_amount": 2118110
     },
     {
-      "item": "Tax payable (after rebate, incl. cess)",
+      "item": "Tax Liability after relief",
       "taxpayer_amount": 465820,
-      "department_amount": 465840
+      "department_amount": 465850
     },
     {
-      "item": "Tax Deducted at Source (TDS)",
-      "taxpayer_amount": 445451,
-      "department_amount": 445451
-    },
-    {
-      "item": "Self-assessment tax paid",
-      "taxpayer_amount": 20369,
-      "department_amount": 20369
-    },
-    {
-      "item": "Net amount payable / (refundable)",
+      "item": "Total Interest and Fee",
       "taxpayer_amount": 0,
-      "department_amount": 20
+      "department_amount": 0
+    },
+    {
+      "item": "Total Taxes Paid",
+      "taxpayer_amount": 465820,
+      "department_amount": 465820
+    },
+    {
+      "item": "Net payable (+demand / -refund)",
+      "taxpayer_amount": 0,
+      "department_amount": 30
     }
   ]
 }

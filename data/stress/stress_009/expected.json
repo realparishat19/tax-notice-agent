@@ -6,62 +6,40 @@
   "regime": "new",
   "notice_date": "2025-12-22",
   "din": "CPC/2526/G22/2828373937",
-  "net_payable": 7025,
-  "demand": 7025,
+  "net_payable": 7030,
+  "demand": 7030,
   "refund": 0,
   "differing_items": [
-    "Income from Other Sources",
-    "Gross Total Income",
     "Total Income",
-    "Tax payable (after rebate, incl. cess)",
-    "Tax Deducted at Source (TDS)",
-    "Net amount payable / (refundable)"
+    "Tax Liability after relief",
+    "Total Taxes Paid",
+    "Net payable (+demand / -refund)"
   ],
   "lines": [
-    {
-      "item": "Income from Salaries",
-      "taxpayer_amount": 1310000,
-      "department_amount": 1310000
-    },
-    {
-      "item": "Income from Other Sources",
-      "taxpayer_amount": 8970,
-      "department_amount": 74020
-    },
-    {
-      "item": "Gross Total Income",
-      "taxpayer_amount": 1318970,
-      "department_amount": 1384020
-    },
-    {
-      "item": "Deductions under Chapter VI-A",
-      "taxpayer_amount": 0,
-      "department_amount": 0
-    },
     {
       "item": "Total Income",
       "taxpayer_amount": 1318970,
       "department_amount": 1384020
     },
     {
-      "item": "Tax payable (after rebate, incl. cess)",
+      "item": "Tax Liability after relief",
       "taxpayer_amount": 107950,
       "department_amount": 121480
     },
     {
-      "item": "Tax Deducted at Source (TDS)",
-      "taxpayer_amount": 106080,
-      "department_amount": 112585
-    },
-    {
-      "item": "Self-assessment tax paid",
-      "taxpayer_amount": 1870,
-      "department_amount": 1870
-    },
-    {
-      "item": "Net amount payable / (refundable)",
+      "item": "Total Interest and Fee",
       "taxpayer_amount": 0,
-      "department_amount": 7025
+      "department_amount": 0
+    },
+    {
+      "item": "Total Taxes Paid",
+      "taxpayer_amount": 107950,
+      "department_amount": 114455
+    },
+    {
+      "item": "Net payable (+demand / -refund)",
+      "taxpayer_amount": 0,
+      "department_amount": 7030
     }
   ],
   "expected_action_with_claude": "agree_and_pay"

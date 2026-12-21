@@ -1,0 +1,21 @@
+Intimation u/s 143(1)
+CENTRALIZED PROCESSING CENTER
+INCOME TAX DEPARTMENT
+Name Sneha Gupta
+Address Flat 806, Example Residency, Hyderabad 500081
+Email sneha.gupta22@example.com
+PAN QPGPG8746O | AY 2023-24 | Ack. No. 998396225381233 | DIN CPC/2324/G22/2497277987
+You have a Refund for A.Y. 2023-24
+* Amount of Refund : Rs 17,370
+ITR Form Type ITR1 Original
+Date of Filing Original Return 31/07/2025
+Intimation Order Date 30/11/2025
+Status Individual Residential Status Resident
+RETURN DETAILS
+Sl.No. Particulars Reporting Heads As provided by Taxpayer As Computed u/s 143(1)
+01 Taxation option Opted for 115BAC Yes Yes
+02 Income Details Total Income 16,29,690 16,29,690
+03 Tax Details Tax Liability after relief 2,15,028 2,15,026
+04 Interest and Fee Payable Total Interest And Fee ( 234A, 234B, 234C & 234F ) 0 0
+05 Pre-paid Taxes Total Taxes Paid ( Advance Tax, TDS, TCS, Self Assessment Tax ) 2,32,397 2,32,397
+06 Refund Details Refund Amount (including 244A interest) 17,370 17,370

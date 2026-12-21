@@ -4,7 +4,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from notice_agent.extract import ExtractedLine, ExtractedNotice, ExtractionError, check_consistency, extract_notice
+from conftest import perfect_extraction
+
+from notice_agent.extract import ExtractionError, check_consistency, extract_notice
 from notice_agent.masking import mask
 from notice_agent.synthetic import generate
 
@@ -31,14 +33,6 @@ def case():
     return generate(seed=2026)[0]
 
 
-def perfect_extraction(case) -> ExtractedNotice:
-    e = case.expected
-    return ExtractedNotice(
-        assessment_year="2025-26",
-        notice_date=e["notice_date"],
-        din=e["din"],
-        lines=[ExtractedLine(**line) for line in e["lines"]],
-    )
 
 
 def test_correct_extraction_passes_and_reports_cost(case):
@@ -46,6 +40,9 @@ def test_correct_extraction_passes_and_reports_cost(case):
     result = extract_notice("masked text", client=client, model="claude-opus-5-5")
     assert result.facts.din == case.expected["din"]
     assert len(result.facts.mismatched_lines) == len(case.expected["differing_items"])
+    assert [(l.item, l.taxpayer_amount, l.department_amount) for l in result.facts.lines] == [
+        (l["item"], l["taxpayer_amount"], l["department_amount"]) for l in case.expected["lines"]
+    ]
     # 1200 * $4/M + 300 * $20/M = $0.0108
     assert result.usage.cost_usd == pytest.approx(0.0108)
 
@@ -61,15 +58,15 @@ def test_only_masked_text_reaches_the_model(case):
 
 def test_a_misread_digit_is_caught(case):
     raw = perfect_extraction(case)
-    raw.lines[1].department_amount += 9000  # "87,570" misread as "96,570"
-    with pytest.raises(ExtractionError, match="gross total income"):
+    raw.lines[1].department_amount += 9000  # tax "4,52,160" misread as "4,61,160"
+    with pytest.raises(ExtractionError, match="net amount"):
         extract_notice("x", client=fake_client(raw))
 
 
 def test_missing_rows_are_caught(case):
     raw = perfect_extraction(case)
-    raw.lines = raw.lines[:4]
-    with pytest.raises(ExtractionError, match="missing rows"):
+    raw.lines = raw.lines[:3]
+    with pytest.raises(ExtractionError, match="could not find"):
         extract_notice("x", client=fake_client(raw))
 
 
@@ -100,4 +97,4 @@ def test_score_extraction_flags_the_wrong_line(case):
     assert all(score_extraction(facts, case.expected).values())
     facts.lines[0].taxpayer_amount += 10
     wrong = [k for k, ok in score_extraction(facts, case.expected).items() if not ok]
-    assert wrong == ["line:Income from Salaries"]
+    assert wrong == ["line:Total Income"]

@@ -1,0 +1,43 @@
+{
+  "case_id": "stress_024",
+  "cause": "rounding_only",
+  "subtype": "rounding_only_other_year",
+  "expected_action": "no_action_needed",
+  "regime": "new",
+  "notice_date": "2025-12-12",
+  "din": "CPC/2324/G22/9230637669",
+  "net_payable": -25190,
+  "demand": 0,
+  "refund": 25190,
+  "differing_items": [
+    "Tax Liability after relief"
+  ],
+  "lines": [
+    {
+      "item": "Total Income",
+      "taxpayer_amount": 1137930,
+      "department_amount": 1137930
+    },
+    {
+      "item": "Tax Liability after relief",
+      "taxpayer_amount": 128175,
+      "department_amount": 128173
+    },
+    {
+      "item": "Total Interest and Fee",
+      "taxpayer_amount": 0,
+      "department_amount": 0
+    },
+    {
+      "item": "Total Taxes Paid",
+      "taxpayer_amount": 153362,
+      "department_amount": 153362
+    },
+    {
+      "item": "Net payable (+demand / -refund)",
+      "taxpayer_amount": -25190,
+      "department_amount": -25190
+    }
+  ],
+  "records_uploaded": false
+}

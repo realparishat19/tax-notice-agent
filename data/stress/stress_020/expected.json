@@ -6,62 +6,40 @@
   "regime": "old",
   "notice_date": "2025-11-23",
   "din": "CPC/2526/G22/9496718666",
-  "net_payable": 14357,
-  "demand": 14357,
+  "net_payable": 14360,
+  "demand": 14360,
   "refund": 0,
   "differing_items": [
-    "Income from Other Sources",
-    "Gross Total Income",
     "Total Income",
-    "Tax payable (after rebate, incl. cess)",
-    "Tax Deducted at Source (TDS)",
-    "Net amount payable / (refundable)"
+    "Tax Liability after relief",
+    "Total Taxes Paid",
+    "Net payable (+demand / -refund)"
   ],
   "lines": [
-    {
-      "item": "Income from Salaries",
-      "taxpayer_amount": 1280000,
-      "department_amount": 1280000
-    },
-    {
-      "item": "Income from Other Sources",
-      "taxpayer_amount": 2690,
-      "department_amount": 70420
-    },
-    {
-      "item": "Gross Total Income",
-      "taxpayer_amount": 1282690,
-      "department_amount": 1350420
-    },
-    {
-      "item": "Deductions under Chapter VI-A",
-      "taxpayer_amount": 71000,
-      "department_amount": 71000
-    },
     {
       "item": "Total Income",
       "taxpayer_amount": 1211690,
       "department_amount": 1279420
     },
     {
-      "item": "Tax payable (after rebate, incl. cess)",
+      "item": "Tax Liability after relief",
       "taxpayer_amount": 183050,
       "department_amount": 204180
     },
     {
-      "item": "Tax Deducted at Source (TDS)",
-      "taxpayer_amount": 182210,
-      "department_amount": 188983
-    },
-    {
-      "item": "Self-assessment tax paid",
-      "taxpayer_amount": 840,
-      "department_amount": 840
-    },
-    {
-      "item": "Net amount payable / (refundable)",
+      "item": "Total Interest and Fee",
       "taxpayer_amount": 0,
-      "department_amount": 14357
+      "department_amount": 0
+    },
+    {
+      "item": "Total Taxes Paid",
+      "taxpayer_amount": 183050,
+      "department_amount": 189823
+    },
+    {
+      "item": "Net payable (+demand / -refund)",
+      "taxpayer_amount": 0,
+      "department_amount": 14360
     }
   ]
 }

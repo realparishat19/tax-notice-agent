@@ -6,62 +6,40 @@
   "regime": "old",
   "notice_date": "2025-12-12",
   "din": "CPC/2526/G22/7397429079",
-  "net_payable": 3759,
-  "demand": 3759,
+  "net_payable": 3760,
+  "demand": 3760,
   "refund": 0,
   "differing_items": [
-    "Income from Other Sources",
-    "Gross Total Income",
     "Total Income",
-    "Tax payable (after rebate, incl. cess)",
-    "Tax Deducted at Source (TDS)",
-    "Net amount payable / (refundable)"
+    "Tax Liability after relief",
+    "Total Taxes Paid",
+    "Net payable (+demand / -refund)"
   ],
   "lines": [
-    {
-      "item": "Income from Salaries",
-      "taxpayer_amount": 1235000,
-      "department_amount": 1235000
-    },
-    {
-      "item": "Income from Other Sources",
-      "taxpayer_amount": 1180,
-      "department_amount": 18890
-    },
-    {
-      "item": "Gross Total Income",
-      "taxpayer_amount": 1236180,
-      "department_amount": 1253890
-    },
-    {
-      "item": "Deductions under Chapter VI-A",
-      "taxpayer_amount": 69000,
-      "department_amount": 69000
-    },
     {
       "item": "Total Income",
       "taxpayer_amount": 1167180,
       "department_amount": 1184890
     },
     {
-      "item": "Tax payable (after rebate, incl. cess)",
+      "item": "Tax Liability after relief",
       "taxpayer_amount": 169160,
       "department_amount": 174690
     },
     {
-      "item": "Tax Deducted at Source (TDS)",
-      "taxpayer_amount": 168790,
-      "department_amount": 170561
-    },
-    {
-      "item": "Self-assessment tax paid",
-      "taxpayer_amount": 370,
-      "department_amount": 370
-    },
-    {
-      "item": "Net amount payable / (refundable)",
+      "item": "Total Interest and Fee",
       "taxpayer_amount": 0,
-      "department_amount": 3759
+      "department_amount": 0
+    },
+    {
+      "item": "Total Taxes Paid",
+      "taxpayer_amount": 169160,
+      "department_amount": 170931
+    },
+    {
+      "item": "Net payable (+demand / -refund)",
+      "taxpayer_amount": 0,
+      "department_amount": 3760
     }
   ]
 }

@@ -1,39 +1,21 @@
+Intimation u/s 143(1)
+CENTRALIZED PROCESSING CENTER
 INCOME TAX DEPARTMENT
-Centralized Processing Center, Bengaluru
-
-Communication Reference No. / DIN: CPC/2526/G22/4293438406
-Date: 05/11/2025
-
-To,
-Priya Menon
-Flat 791, Example Residency, Kolkata 700091
-Email: priya.menon26@example.com
-
-PAN: UPNPM5827Z
-Assessment Year: 2025-26
-Acknowledgement Number of return: 521713569881316
-Status: Individual    Residential Status: Resident
-
-Subject: Intimation under section 143(1) of the Income-tax Act, 1961
-
-Your return of income for the above assessment year has been processed.
-The comparison of income and tax as per your return and as computed
-under section 143(1) is given below. Amounts in Rupees.
-
-    Particulars                                As provided by    As computed
-                                                     taxpayer     u/s 143(1)
- 1. Income from Salaries                            18,70,000      18,70,000
- 2. Income from Other Sources                          31,310         31,310
- 3. Gross Total Income                              19,01,310      19,01,310
- 4. Deductions under Chapter VI-A                    1,80,000       1,50,000
- 5. Total Income                                    17,21,310      17,51,310
- 6. Tax payable (after rebate, incl. cess)           3,42,050       3,51,410
- 7. Tax Deducted at Source (TDS)                     3,63,331       3,63,331
- 8. Self-assessment tax paid                                0              0
- 9. Net amount payable / (refundable)                 -21,281        -11,921
-
-A negative net amount means a refund. If any amount is payable, it may be
-paid or, if you disagree, you may respond on the e-filing portal under
-Pending Actions > Response to Outstanding Demand.
-
-This is a computer generated intimation and does not require a signature.
+Name Priya Menon
+Address Flat 791, Example Residency, Kolkata 700091
+Email priya.menon26@example.com
+PAN UPNPM5827Z | AY 2025-26 | Ack. No. 521713569881316 | DIN CPC/2526/G22/4293438406
+You have a Refund for A.Y. 2025-26
+* Amount of Refund : Rs 11,920
+ITR Form Type ITR1 Original
+Date of Filing Original Return 31/07/2025
+Intimation Order Date 05/11/2025
+Status Individual Residential Status Resident
+RETURN DETAILS
+Sl.No. Particulars Reporting Heads As provided by Taxpayer As Computed u/s 143(1)
+01 Taxation option Opted for 115BAC No No
+02 Income Details Total Income 17,21,310 17,51,310
+03 Tax Details Tax Liability after relief 3,42,050 3,51,410
+04 Interest and Fee Payable Total Interest And Fee ( 234A, 234B, 234C & 234F ) 0 0
+05 Pre-paid Taxes Total Taxes Paid ( Advance Tax, TDS, TCS, Self Assessment Tax ) 3,63,331 3,63,331
+06 Refund Details Refund Amount (including 244A interest) 21,280 11,920

@@ -11,7 +11,7 @@ from typing import Literal
 
 from .reconcile import UNRESOLVED, Finding
 
-Action = Literal["agree_and_pay", "accept_adjustment", "disagree_tds_contact_deductor", "ask_ca"]
+Action = Literal["no_action_needed", "agree_and_pay", "accept_adjustment", "disagree_tds_contact_deductor", "ask_ca"]
 
 # Agreed with Parisha on 2026-12-21: above this demand, a person should see a CA.
 DEMAND_ESCALATION_THRESHOLD = 100_000
@@ -24,10 +24,14 @@ class Decision:
     net_payable: int
 
 
-def decide(findings: list[Finding], net_payable: int) -> Decision:
-    causes = {f.cause for f in findings}
-    if not findings:
-        return Decision("ask_ca", ["The notice shows differences no rule recognises"], net_payable)
+def decide(findings: list[Finding], net_payable: int, taxpayer_net: int | None = None) -> Decision:
+    causes = {f.cause for f in findings} - {"rounding"}
+    if not causes:
+        # Nothing but rounding: the department agrees with the return.
+        if net_payable <= 0:
+            what = f"refund of {-net_payable} confirmed" if net_payable < 0 else "no refund and no demand"
+            return Decision("no_action_needed", [f"Return accepted as filed ({what}); differences are only rounding"], net_payable)
+        return Decision("agree_and_pay", [f"Return accepted as filed; the {net_payable} you declared is still unpaid"], net_payable)
     if causes & UNRESOLVED:
         return Decision("ask_ca", [f"Could not explain: {', '.join(sorted(causes & UNRESOLVED))}"], net_payable)
     if net_payable > DEMAND_ESCALATION_THRESHOLD:
